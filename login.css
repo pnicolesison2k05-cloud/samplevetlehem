@@ -1,0 +1,331 @@
+/* ================= LOGIN PAGE LAYOUT ================= */
+.login-page-container {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* 1. Navy Blue Wave Background */
+.wave-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wave-background svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 2. Split Screen Flexbox (Left: Logo | Right: Form) */
+.login-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Left Brand Emblem */
+.login-left {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+}
+
+.clinic-logo-emblem {
+  text-align: center;
+  color: #0b4bba;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 440px;
+}
+
+.emblem-graphic {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+}
+
+.emblem-graphic .house-icon { font-size: 50px; color: #0b4bba; }
+.emblem-graphic .dog-icon   { font-size: 85px; color: #0b4bba; }
+.emblem-graphic .cat-icon   { font-size: 45px; color: #0b4bba; }
+
+.ribbon-banner {
+  background: #0b4bba;
+  color: #fff;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 2px;
+  padding: 4px 40px;
+  clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
+  margin-top: 5px;
+  width: 100%;
+  text-align: center;
+}
+
+.banner-subtext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  font-weight: 800;
+  text-align: center;
+  color: #0b4bba;
+}
+
+.clinic-title {
+  color: #0b4bba;
+  font-size: 30px;
+  font-weight: 800;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.copyright {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Right Card Side */
+.login-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.paw-badge {
+  text-align: center;
+  font-size: 50px;
+  color: #5587be;
+  margin-bottom: 12px;
+}
+
+/* Error message shown when login fails */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.login-error[hidden] {
+  display: none;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin: 12px 0 20px 0;
+}
+
+.forgot-link {
+  color: #1a62be;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 11px;
+}
+
+.login-footer a {
+  color: #1a62be;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
+.login-footer .divider {
+  margin: 0 6px;
+  color: #94a3b8;
+}
+
+/* ================= MODALS (AUTHORIZED ONLY & PRIVACY) ================= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.info-modal-window {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 1px solid #1e293b;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.modal-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #08244d;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-modal-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #64748b;
+  line-height: 1;
+}
+
+.close-modal-btn:hover {
+  color: #0f172a;
+}
+
+.info-modal-body {
+  padding: 20px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-warning-banner {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 12px;
+}
+
+.info-warning-banner i {
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.privacy-intro {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.policy-section h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #08244d;
+  margin-bottom: 4px;
+}
+
+.policy-section p {
+  color: #475569;
+}
+
+.policy-section ul {
+  padding-left: 20px;
+  margin-top: 4px;
+  color: #475569;
+}
+
+.policy-section li {
+  margin-bottom: 3px;
+}
+
+.modal-footer-actions {
+  padding: 12px 20px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .login-wrapper {
+    flex-direction: column;
+  }
+  .login-left {
+    padding: 20px;
+  }
+  .wave-background {
+    display: none;
+  }
+}

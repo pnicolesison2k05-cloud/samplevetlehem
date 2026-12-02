@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Appointments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/appointments.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Appointments &amp; Patient Intake</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="appointments-content">
+        <div data-vet-panel></div>
+
+        <!-- Top Bar: Category Selector (Scheduled vs Walk-In) & View Mode (List vs Calendar) -->
+        <div class="appt-top-segmented-bar">
+          <div class="appt-category-tabs">
+            <button class="cat-tab active" data-type="ALL">
+              <i class="fa-solid fa-layer-group"></i> All Visits (<span id="countAll">4</span>)
+            </button>
+            <button class="cat-tab" data-type="SCHEDULED">
+              <i class="fa-regular fa-calendar-check"></i> Scheduled Future (<span id="countSched">3</span>)
+            </button>
+            <button class="cat-tab" data-type="WALK-IN">
+              <i class="fa-solid fa-person-walking"></i> Walk-In Queue (<span id="countWalk">1</span>)
+            </button>
+          </div>
+
+          <div class="view-mode-toggle">
+            <button class="view-btn active" id="btnShowList"><i class="fa-solid fa-list-check"></i> List View</button>
+            <button class="view-btn" id="btnShowCalendar"><i class="fa-regular fa-calendar"></i> Calendar View</button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="appointmentSearchInput" placeholder="Search by Ref ID, Pet, Owner, Vet, or Reason..." />
+            </div>
+
+            <!-- Status Filter with 7 Statuses -->
+            <div class="custom-select-wrapper">
+              <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="SCHEDULED">SCHEDULED</option>
+                <option value="CONFIRMED">CONFIRMED</option>
+                <option value="CHECKED-IN">CHECKED-IN</option>
+                <option value="IN CONSULTATION">IN CONSULTATION</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="CANCELLED">CANCELLED</option>
+                <option value="NO SHOW">NO SHOW</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <!-- Vet Filter -->
+            <div class="custom-select-wrapper">
+              <select id="vetFilter">
+                <option value="ALL">All Veterinarians</option>
+                <option value="Dr. Alexis Cruz, DVM">Dr. Alexis Cruz, DVM</option>
+                <option value="Dr. Alexander Virtuz, DVM">Dr. Alexander Virtuz, DVM</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <button id="clearApptFilterBtn" class="btn-clear-filter">
+              <i class="fa-solid fa-rotate-left"></i><span>Clear</span>
+            </button>
+          </div>
+
+          <!-- Add Buttons -->
+          <div class="action-buttons-head">
+            <button class="btn-walkin-action" id="openAddWalkInBtn">
+              <i class="fa-solid fa-person-walking"></i><span>+ Walk-In Arrival</span>
+            </button>
+            <button class="btn-primary-action" id="openAddScheduledBtn">
+              <i class="fa-regular fa-calendar-plus"></i><span>+ Book Scheduled</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= 1. LIST VIEW CONTAINER ================= -->
+        <div id="listViewContainer" class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-regular fa-calendar-check" style="color: #3b71ca; font-size: 16px;"></i>
+              <h3>Appointments &amp; Intake Registry (<span id="apptCounter">4</span>)</h3>
+            </div>
+            <div class="status-legend-chips">
+              <span class="chip-badge st-confirmed">CONFIRMED</span>
+              <span class="chip-badge st-checkedin">CHECKED-IN</span>
+              <span class="chip-badge st-inconsult">IN CONSULTATION</span>
+              <span class="chip-badge st-cancelled">CANCELLED</span>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">NO.</th>
+                  <th>Reference No. &amp; Type</th>
+                  <th>PATIENT NAME</th>
+                  <th>OWNER &amp; CONTACT</th>
+                  <th>DATE &amp; TIMESLOT</th>
+                  <th>ASSIGNED VET</th>
+                  <th>SERVICE / REASON</th>
+                  <th>STATUS</th>
+                  <th style="text-align: center;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentTableBody">
+                <!-- Rows injected dynamically via appointments.js with continuous numbering -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= 2. CALENDAR VIEW CONTAINER ================= -->
+        <div id="calendarViewContainer" class="content-card calendar-card" style="display: none;">
+          <div class="calendar-header-toolbar">
+            <div class="cal-nav-btns">
+              <button class="btn-soft" id="prevCalPeriod"><i class="fa-solid fa-chevron-left"></i></button>
+              <h3 id="calendarCurrentLabel">October 2026</h3>
+              <button class="btn-soft" id="nextCalPeriod"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="btn-soft" id="btnTodayCal">Today</button>
+            </div>
+            <div class="cal-mode-pills">
+              <button class="cal-scale-btn" data-scale="DAY">Day</button>
+              <button class="cal-scale-btn" data-scale="WEEK">Week</button>
+              <button class="cal-scale-btn active" data-scale="MONTH">Month</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Monthly Grid -->
+          <div class="calendar-grid-wrapper">
+            <div class="cal-day-names">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="cal-days-grid" id="calendarDaysGrid">
+              <!-- Days injected via appointments.js -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL 1: ADD / EDIT APPOINTMENT ================= -->
+  <div class="modal-overlay" id="addEditModal">
+    <div class="modal-window" style="max-width: 660px;">
+      <div class="modal-header">
+        <h2 id="modalApptTitle"><i class="fa-regular fa-calendar-plus"></i> Schedule Appointment</h2>
+        <button class="close-modal-btn" id="closeAddEditModal">&times;</button>
+      </div>
+
+      <form id="apptForm" style="padding: 18px 24px;">
+        <input type="hidden" id="formMode" value="ADD" />
+        <input type="hidden" id="formApptId" />
+
+        <!-- Double-Booking Conflict Alert Banner -->
+        <div id="conflictAlertBanner" class="conflict-alert-box" style="display: none;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>TIMESLOT CONFLICT DETECTED!</strong>
+            <p id="conflictAlertMsg">The selected Date, Time Slot, and Assigned Veterinarian are already booked.</p>
+          </div>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label>Intake Type *</label>
+            <select id="formType" class="form-control" required>
+              <option value="SCHEDULED">Scheduled (Future Booking)</option>
+              <option value="WALK-IN">Walk-In (In Clinic Now)</option>
+            </select>
+          </div>
+
+          <!-- 7 Official Statuses -->
+          <div class="form-group">
+            <label>Appointment Status *</label>
+            <select id="formStatus" class="form-control" required>
+              <option value="SCHEDULED">SCHEDULED</option>
+              <option value="CONFIRMED">CONFIRMED</option>
+              <option value="CHECKED-IN">CHECKED-IN</option>
+              <option value="IN CONSULTATION">IN CONSULTATION</option>
+              <option value="COMPLETED">COMPLETED</option>
+              <option value="CANCELLED">CANCELLED</option>
+              <option value="NO SHOW">NO SHOW</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Patient Name *</label>
+            <input type="text" id="formPet" required class="form-control" placeholder="e.g. Mochi" />
+          </div>
+
+          <div class="form-group">
+            <label>Species &amp; Breed</label>
+            <input type="text" id="formSpecies" class="form-control" placeholder="e.g. Dog (Shih Tzu)" />
+          </div>
+
+          <div class="form-group">
+            <label>Owner Name *</label>
+            <input type="text" id="formOwner" required class="form-control" placeholder="e.g. Patricia Garcia" />
+          </div>
+
+          <div class="form-group">
+            <label>Contact Phone *</label>
+            <input type="text" id="formContact" required class="form-control" placeholder="09xxxxxxxxx" />
+          </div>
+
+          <div class="form-group">
+            <label>Appointment Date *</label>
+            <input type="date" id="formDate" required class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label>Time Slot *</label>
+            <select id="formTime" class="form-control" required>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="09:30 AM">09:30 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="01:30 PM">01:30 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="02:30 PM">02:30 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="03:30 PM">03:30 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Assigned Veterinarian *</label>
+            <select id="formVet" class="form-control" required>
+              <option value="Dr. Alexis Cruz, DVM">Dr. Alexis Cruz, DVM</option>
+              <option value="Dr. Alexander Virtuz, DVM">Dr. Alexander Virtuz, DVM</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Service / Reason for Visit *</label>
+            <input type="text" id="formReason" required class="form-control" placeholder="e.g. Annual 5-in-1 Booster &amp; Checkup" />
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+          <button type="button" class="btn-clear-filter" id="cancelAddEditBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: QUICK RESCHEDULE MODAL ================= -->
+  <div class="modal-overlay" id="rescheduleModal">
+    <div class="modal-window" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-clock-rotate-left" style="color:#7c3aed;"></i> Reschedule Appointment</h2>
+        <button class="close-modal-btn" id="closeReschedModal">&times;</button>
+      </div>
+
+      <form id="reschedForm" style="padding: 18px 24px;">
+        <input type="hidden" id="reschedApptId" />
+
+        <div class="resched-summary-box">
+          <h4 id="reschedPetOwner">Patient Name - Owner Name</h4>
+          <span class="sub-text" id="reschedCurrentSlot">Current: 2026-10-16 @ 09:30 AM</span>
+        </div>
+
+        <div id="reschedConflictAlert" class="conflict-alert-box" style="display: none; margin-bottom: 12px;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div><p>Timeslot occupied for this Veterinarian!</p></div>
+        </div>
+
+        <div class="form-group">
+          <label>New Date *</label>
+          <input type="date" id="reschedNewDate" required class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>New Time Slot *</label>
+          <select id="reschedNewTime" class="form-control" required>
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="09:30 AM">09:30 AM</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="10:30 AM">10:30 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="01:30 PM">01:30 PM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="02:30 PM">02:30 PM</option>
+            <option value="03:00 PM">03:00 PM</option>
+            <option value="03:30 PM">03:30 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Assigned Veterinarian</label>
+          <input type="text" id="reschedVetDisplay" readonly class="form-control" style="background:#f1f5f9;" />
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn-clear-filter" id="cancelReschedBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action" style="background:#7c3aed;">
+            <i class="fa-solid fa-calendar-check"></i> Confirm Reschedule
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: READ-ONLY VIEW DETAILS ================= -->
+  <div class="modal-overlay" id="viewDetailsModal">
+    <div class="modal-window" style="max-width: 580px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-file-invoice" style="color:#0284c7;"></i> Appointment Full Details</h2>
+        <button class="close-modal-btn" id="closeViewModal">&times;</button>
+      </div>
+
+      <div style="padding: 20px;">
+        <div class="view-details-card">
+          <div class="view-header-row">
+            <div>
+              <h3 id="viewPetName" style="color:#08244d; font-size: 16px;">Mochi</h3>
+              <span id="viewSpeciesBreed" class="sub-text">Dog (Shih Tzu)</span>
+            </div>
+            <div style="text-align: right;">
+              <span id="viewRefId" class="bold" style="font-size: 14px;">APT-001</span><br />
+              <span id="viewStatusBadge" class="status-badge st-confirmed">CONFIRMED</span>
+            </div>
+          </div>
+
+          <div class="view-divider"></div>
+
+          <div class="view-info-grid">
+            <div><span>Owner:</span> <strong id="viewOwner">Patricia Garcia</strong></div>
+            <div><span>Contact:</span> <strong id="viewContact">09238996752</strong></div>
+            <div><span>Visit Type:</span> <strong id="viewType">SCHEDULED</strong></div>
+            <div><span>Date &amp; Time:</span> <strong id="viewDateTime">2026-10-16 @ 09:30 AM</strong></div>
+            <div style="grid-column: span 2;">
+              <span>Assigned Vet:</span> <strong id="viewVet">Dr. Alexis Cruz, DVM</strong>
+            </div>
+            <div style="grid-column: span 2;">
+              <span>Service / Reason:</span> <strong id="viewReason">Annual 5-in-1 Booster</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; margin-top: 16px;">
+          <button class="btn-clear-filter" id="closeViewBottomBtn">Close Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>

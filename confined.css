@@ -1,0 +1,277 @@
+.confined-content {
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ================= 5 WARD STATUS LEGEND BAR ================= */
+.ward-legend-container {
+  background: #ffffff;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.legend-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #08244d;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.legend-pill {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid;
+}
+
+.legend-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* 1. AVAILABLE - Soft Blue/Cyan */
+.pill-available {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+.pill-available .dot { background-color: #0284c7; }
+
+/* 2. OCCUPIED - Healthy Green */
+.pill-occupied {
+  background-color: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+.pill-occupied .dot { background-color: #16a34a; }
+
+/* 3. ISOLATION - Alert Red/Hazard */
+.pill-isolation {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+.pill-isolation .dot { background-color: #dc2626; }
+
+/* 4. RESERVED - Amber/Orange */
+.pill-reserved {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+.pill-reserved .dot { background-color: #d97706; }
+
+/* 5. UNDER CLEANING - Purple */
+.pill-cleaning {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  border-color: #d8b4fe;
+}
+.pill-cleaning .dot { background-color: #9333ea; }
+
+/* ================= 12 CAGES GRID ================= */
+.cages-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.cage-box {
+  min-height: 110px;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1.5px solid;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.cage-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cage-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cage-num-title {
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.cage-status-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.cage-patient-body {
+  margin: 6px 0;
+  text-align: center;
+}
+
+.cage-patient-name {
+  font-size: 13px;
+  font-weight: 800;
+  display: block;
+}
+
+.cage-patient-species {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.cage-condition-footer {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-align: center;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  padding-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cage Color Classes */
+.cage-style-available {
+  background-color: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+.cage-style-available .cage-status-tag { background: #bae6fd; color: #0284c7; }
+
+.cage-style-occupied {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+.cage-style-occupied .cage-status-tag { background: #bbf7d0; color: #15803d; }
+
+.cage-style-isolation {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+.cage-style-isolation .cage-status-tag { background: #fecaca; color: #991b1b; }
+
+.cage-style-reserved {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.cage-style-reserved .cage-status-tag { background: #fef08a; color: #854d0e; }
+
+.cage-style-cleaning {
+  background-color: #faf5ff;
+  border-color: #d8b4fe;
+  color: #6b21a8;
+}
+.cage-style-cleaning .cage-status-tag { background: #e9d5ff; color: #7e22ce; }
+
+/* [ CHART ] - Blue */
+/* [ VITALS ] - Green */
+/* [ MEDS ] - Cyan/Teal */
+/* [ NOTE ] - Amber */
+/* [ TRANSFER ] - Purple */
+/* [ DISCHARGE ] - Red */
+/* ================= 360 INPATIENT CHART WINDOW ================= */
+.inpatient-chart-window {
+  max-width: 860px;
+  width: 95%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.inpatient-tabs-bar {
+  display: flex;
+  border-bottom: 2px solid #08244d;
+  margin: 6px 20px 0 20px;
+  overflow-x: auto;
+  gap: 2px;
+}
+
+.ip-tab {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #475569;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ip-tab:hover { background-color: #e2e8f0; }
+
+.ip-tab.active {
+  background: #08244d;
+  color: #ffffff;
+  border-color: #08244d;
+}
+
+.inpatient-tab-content-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ip-tab-pane {
+  display: none;
+}
+
+.ip-tab-pane.active {
+  display: block;
+}
+
+.inpatient-grid-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .cages-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .cages-grid { grid-template-columns: repeat(2, 1fr); }
+  .inpatient-grid-overview { grid-template-columns: 1fr; }
+}

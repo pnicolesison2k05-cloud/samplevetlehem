@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Activity Logs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/logs.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Audit Trail</h1>
+          <p id="current-date-text">Monday, September 13, 2026</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="logs-content">
+
+        <div class="audit-intro">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div><strong>Audit Trail</strong><br>See who logged in, who archived or edited a record, and who changed stock. Entries cannot be edited or deleted.</div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="logSearchInput" placeholder="Search by user, action or details..." />
+            </div>
+            <div class="custom-select-wrapper">
+              <select id="userFilter"><option value="ALL">All Users</option></select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <div class="custom-select-wrapper">
+              <select id="moduleFilter"><option value="ALL">All Modules</option></select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <div class="custom-select-wrapper">
+              <select id="actionFilter">
+                <option value="ALL">All Actions</option>
+                <option value="login">Log in / Log out</option>
+                <option value="archiv">Archived</option>
+                <option value="regist">Registered</option>
+                <option value="edit">Edited</option>
+                <option value="stock">Stock changes</option>
+                <option value="failed">Failed log in</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <button id="clearLogFilterBtn" class="btn-clear-filter">
+              <i class="fa-solid fa-rotate-left"></i><span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Logs Table Card -->
+        <div class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-clock-rotate-left records-folder-icon"></i>
+              <h3>Audit Trail (<span id="logCounter">0</span>)</h3>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">No.</th>
+                  <th>Date &amp; Time</th>
+                  <th>User</th>
+                  <th>Module</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/logs.js"></script>
+</body>
+</html>

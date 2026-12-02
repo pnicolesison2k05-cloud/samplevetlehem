@@ -1,0 +1,146 @@
+.backup-content {
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Automation and Safety Banner */
+.backup-info-banner {
+  background: linear-gradient(135deg, #08244d 0%, #1e40af 100%);
+  color: #ffffff;
+  padding: 16px 22px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.banner-left-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.banner-left-info i {
+  font-size: 28px;
+  color: #60a5fa;
+}
+
+.banner-left-info strong {
+  font-size: 13.5px;
+  letter-spacing: 0.5px;
+}
+
+.banner-left-info p {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.safety-indicator-pill {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+}
+
+/* ================= 3 BACKUP STATUS CHIPS ================= */
+.bkg-chip-auto {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.bkg-chip-manual {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.bkg-chip-safety {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  font-weight: 800;
+}
+
+.bkg-st-verified {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+/* [ DOWNLOAD ] - Blue */
+/* ================= RESTORE WARNING MODAL STYLING ================= */
+.restore-target-box {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.restore-danger-callout {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.restore-danger-callout i {
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.pre-restore-guarantee-card {
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pre-restore-guarantee-card i {
+  font-size: 20px;
+  color: #16a34a;
+  margin-top: 2px;
+}
+
+.backup-action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}

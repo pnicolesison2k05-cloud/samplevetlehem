@@ -1,0 +1,110 @@
+/* =====================================================================
+   client-portal.css - Pet owner portal (friendly, lively, same palette)
+   ===================================================================== */
+.client-content { padding: 22px 28px; display: flex; flex-direction: column; gap: 22px; }
+
+/* ---------- Welcome banner with animated pets ---------- */
+.client-welcome-banner {
+  position: relative; overflow: hidden; border-radius: 20px; padding: 26px 30px 54px; color: #fff;
+  background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.16), transparent 40%), linear-gradient(120deg, var(--navy), var(--blue));
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+}
+.client-welcome-banner::before, .client-welcome-banner::after {
+  content: "🐾"; position: absolute; font-size: 54px; opacity: 0.08; animation: floatPaw 9s ease-in-out infinite;
+}
+.client-welcome-banner::before { left: 38%; top: 10px; }
+.client-welcome-banner::after { left: 55%; bottom: 40px; animation-delay: -4s; }
+.welcome-text h2 { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.welcome-text h2 i { color: #fb7185; animation: heartBeat 1.4s ease-in-out infinite; }
+.welcome-text p { font-size: 13px; color: #dbe7f5; margin-top: 6px; max-width: 460px; line-height: 1.55; }
+.welcome-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.clinic-badge-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+
+.welcome-pets { position: relative; display: flex; align-items: flex-end; gap: 6px; min-width: 300px; justify-content: flex-end; }
+.pet-svg { width: 150px; height: 140px; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); }
+.pet-bubble { position: absolute; top: -8px; left: 6px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 14px 14px 14px 2px; animation: bubbleBob 2.4s ease-in-out infinite; }
+.cat-bubble { left: auto; right: 6px; border-radius: 14px 14px 2px 14px; animation-delay: -1.2s; }
+
+/* Dog: wagging tail, bobbing head, panting tongue */
+.dog-tail { transform-origin: 118px 92px; animation: tailWag 0.38s ease-in-out infinite alternate; }
+.dog-head { transform-origin: 84px 86px; animation: headBob 2.4s ease-in-out infinite; }
+.dog-tongue { transform-origin: 84px 76px; animation: pant 0.7s ease-in-out infinite alternate; }
+/* Cat: waving paw, swaying tail */
+.cat-wave { transform-origin: 32px 100px; animation: pawWave 0.7s ease-in-out infinite alternate; }
+.cat-tail { transform-origin: 112px 118px; animation: tailSway 2.2s ease-in-out infinite alternate; }
+.blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+
+/* Pets walking along the bottom of the banner */
+.walking-strip { position: absolute; left: 0; right: 0; bottom: 6px; height: 34px; pointer-events: none; }
+.walker { position: absolute; bottom: 0; font-size: 26px; white-space: nowrap; }
+.w1 { animation: walkRight 18s linear infinite; }
+.w2 { animation: walkLeft 22s linear infinite; animation-delay: -6s; }
+.w3 { animation: walkRight 26s linear infinite; animation-delay: -12s; font-size: 18px; opacity: 0.7; }
+.w4 { animation: walkLeft 30s linear infinite; animation-delay: -18s; }
+
+@keyframes tailWag { from { transform: rotate(-20deg); } to { transform: rotate(24deg); } }
+@keyframes headBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(2px) rotate(-2deg); } }
+@keyframes pant { from { transform: scaleY(0.85); } to { transform: scaleY(1.25); } }
+@keyframes pawWave { from { transform: rotate(-22deg); } to { transform: rotate(26deg); } }
+@keyframes tailSway { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes bubbleBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes heartBeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
+@keyframes floatPaw { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes walkRight { from { left: -60px; transform: scaleX(-1); } to { left: 100%; transform: scaleX(-1); } }
+@keyframes walkLeft { from { left: 100%; } to { left: -60px; } }
+
+/* ---------- Blocks ---------- */
+.client-block { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 18px 20px; scroll-margin-top: 14px; }
+.client-block-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.client-block-head h3 { font-size: 15px; color: var(--navy); display: flex; align-items: center; gap: 9px; }
+.client-block-head h3 i { color: var(--blue); }
+.client-two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+
+/* ---------- Promotions ---------- */
+.promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.promo-card { position: relative; background: linear-gradient(160deg, #fff, var(--tint)); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px 16px; transition: transform 0.2s, box-shadow 0.2s; overflow: hidden; }
+.promo-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(8, 36, 77, 0.16); }
+.promo-card:hover .promo-emoji { animation: wiggle 0.6s ease; }
+.promo-emoji { font-size: 38px; margin-bottom: 6px; display: inline-block; }
+.promo-card h4 { font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+.promo-card p { font-size: 12px; color: #475569; line-height: 1.55; margin-bottom: 12px; }
+.promo-tag { display: inline-block; background: var(--blue); color: #fff; font-size: 10.5px; font-weight: 700; padding: 4px 11px; border-radius: 20px; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
+/* ---------- My pets ---------- */
+.my-pets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.my-pet-card { border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; text-align: center; background: #fbfdff; transition: transform 0.2s, box-shadow 0.2s; }
+.my-pet-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(8, 36, 77, 0.14); }
+.my-pet-card:hover .my-pet-photo { animation: petHop 0.6s ease; }
+.my-pet-photo { width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 50%; background: var(--tint); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(8, 36, 77, 0.2); display: grid; place-items: center; font-size: 44px; overflow: hidden; }
+.my-pet-photo img { width: 100%; height: 100%; object-fit: cover; }
+.my-pet-card h4 { font-size: 16px; color: var(--navy); }
+.pet-reminder { margin: 10px 0 8px; font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 10px; }
+.pet-reminder.ok { background: var(--ok-bg); color: var(--ok); }
+.pet-reminder.warn { background: var(--warn-bg); color: var(--warn); }
+.pet-reminder.bad { background: var(--bad-bg); color: var(--bad); }
+.pet-next { font-size: 11.5px; color: var(--muted); }
+@keyframes petHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 70% { transform: translateY(0); } 85% { transform: translateY(-4px); } }
+
+/* ---------- Clinic info / form ---------- */
+.clinic-info-card .info-list { display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: #334155; }
+.clinic-info-card .info-list i { color: var(--blue); width: 18px; }
+.vet-title { font-size: 12.5px; color: var(--navy); margin: 16px 0 6px; display: flex; gap: 8px; align-items: center; }
+.vet-title i { color: var(--blue); }
+.client-vets .vet-row { padding: 9px 0; }
+.portal-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+.portal-form-grid .form-group { margin-bottom: 8px; }
+
+@media (max-width: 980px) {
+  .client-welcome-banner { grid-template-columns: 1fr; }
+  .welcome-pets { justify-content: center; min-width: 0; }
+  .client-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) { .portal-form-grid { grid-template-columns: 1fr; } .portal-form-grid .form-group { grid-column: auto !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .dog-tail, .dog-head, .dog-tongue, .cat-wave, .cat-tail, .blink, .walker, .pet-bubble, .welcome-text h2 i,
+  .client-welcome-banner::before, .client-welcome-banner::after { animation: none !important; }
+}
+
+.client-block-head .btn-primary-action { padding: 10px 16px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12.5px; }

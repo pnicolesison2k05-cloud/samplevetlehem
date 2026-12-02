@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Medical History</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/history.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Comprehensive Medical History &amp; Immunization</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="history-content">
+        
+        <!-- Controls Bar -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="historySearchInput" placeholder="Search Patient ID, Pet, Breed, Owner, or Allergy..." />
+            </div>
+
+            <div class="custom-select-wrapper">
+              <select id="historySpeciesFilter">
+                <option value="ALL">All Species</option>
+                <option value="DOG">Dog</option>
+                <option value="CAT">Cat</option>
+                <option value="REPTILE">Reptile</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <div class="custom-select-wrapper">
+              <select id="vaxStatusFilter">
+                <option value="ALL">All Vaccine Statuses</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="DUE SOON">Due Soon</option>
+                <option value="DUE TODAY">Due Today</option>
+                <option value="OVERDUE">Overdue</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <button id="clearHistoryFilterBtn" class="btn-clear-filter">
+              <i class="fa-solid fa-rotate-left"></i><span>Clear</span>
+            </button>
+          </div>
+
+          <div style="font-size: 11.5px; font-weight: 600; color: #64748b;">
+            <i class="fa-solid fa-shield-halved" style="color: #0284c7;"></i> Tamper-Audited Clinical History
+          </div>
+        </div>
+
+        <!-- Patients Medical Registry Table Card -->
+        <div class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-book-medical" style="color: #0284c7; font-size: 16px;"></i>
+              <h3>Clinical Medical Histories (<span id="historyCounter">4</span>)</h3>
+            </div>
+            <div class="status-legend-chips">
+              <span class="chip-badge vax-st-completed">COMPLETED</span>
+              <span class="chip-badge vax-st-duesoon">DUE SOON</span>
+              <span class="chip-badge vax-st-duetoday">DUE TODAY</span>
+              <span class="chip-badge vax-st-overdue">OVERDUE</span>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">NO.</th>
+                  <th>PATIENT NO. &amp; NAME</th>
+                  <th>SPECIES &amp; BREED</th>
+                  <th>AGE / SEX</th>
+                  <th>OWNER &amp; CONTACT</th>
+                  <th>ALLERGIES &amp; ALERTS</th>
+                  <th>LATEST VISIT</th>
+                  <th>IMMUNIZATION</th>
+                  <th style="text-align: center;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Injected dynamically with continuous numbering -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL 1: 360° CHRONOLOGICAL MEDICAL HISTORY MODAL ================= -->
+  <div class="modal-overlay" id="medicalHistoryModal">
+    <div class="modal-window history-modal-window">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-timeline" style="color:#0284c7;"></i> Chronological Clinical History File</h2>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="btn-primary-action" id="btnPrintMedicalSummary" style="background:#0284c7; padding:6px 12px; font-size:11.5px;">
+            <i class="fa-solid fa-print"></i> Print Medical Summary
+          </button>
+          <button class="close-modal-btn" id="closeHistoryModal">&times;</button>
+        </div>
+      </div>
+
+      <!-- Printable & Screen Header Summary Banner -->
+      <div class="modal-blue-banner" style="margin: 12px 20px 8px 20px;">
+        <div class="banner-left">
+          <h2 id="sumPetName">Max</h2>
+          <p id="sumPetDetails">Golden Retriever (DOG) • #PT-001 | Owner: Juan Carlos (09238996752)</p>
+          <div class="sum-tag-row">
+            <span id="sumAllergyBadge" class="allergy-alert-pill"><i class="fa-solid fa-triangle-exclamation"></i> Allergy: Beef Protein</span>
+            <span id="sumStatusBadge" class="profile-status-pill">Active Out-patient</span>
+          </div>
+        </div>
+        <div class="banner-stat-boxes">
+          <div class="mini-box"><span>AGE</span><strong id="sumAge">1 yr</strong></div>
+          <div class="mini-box"><span>SEX</span><strong id="sumSex">Male</strong></div>
+          <div class="mini-box"><span>Date of Birth</span><strong id="sumDob">2025-06-12</strong></div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="history-tabs-bar">
+        <button class="h-tab active" data-tab="tab-timeline"><i class="fa-solid fa-clock-rotate-left"></i> Chronological Timeline</button>
+        <button class="h-tab" data-tab="tab-vaccines"><i class="fa-solid fa-syringe"></i> Vaccination &amp; Deworming Log</button>
+        <button class="h-tab" data-tab="tab-labs"><i class="fa-solid fa-microscope"></i> Labs &amp; Imaging Results</button>
+        <button class="h-tab" data-tab="tab-audits"><i class="fa-solid fa-shield-halved"></i> Record Revision Audits</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="history-tab-content-body">
+        
+        <!-- Tab 1: Chronological Timeline Feed -->
+        <div id="tab-timeline" class="h-tab-pane active">
+          <div class="timeline-container" id="timelineContainer">
+            <!-- Rendered chronologically by history.js -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Detailed Vaccines & Deworming -->
+        <div id="tab-vaccines" class="h-tab-pane">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h4 style="font-size:13px; color:#08244d;"><i class="fa-solid fa-shield-virus"></i> Immunization &amp; Parasite Prevention History</h4>
+            <button class="btn-primary-action" id="btnOpenAddVaccineFromModal" style="background:#eab308; color:#08244d; font-weight:700; padding:6px 12px; font-size:11.5px;">
+              <i class="fa-solid fa-plus"></i> Record New Vaccine
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th>DATE GIVEN</th>
+                  <th>VACCINE NAME</th>
+                  <th>DOSE &amp; ROUTE</th>
+                  <th>BATCH / LOT #</th>
+                  <th>MANUFACTURER &amp; EXPIRY</th>
+                  <th>ATTENDING VET</th>
+                  <th>NEXT DUE DATE</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="vaxDetailedTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Clickable Labs & Imaging Results -->
+        <div id="tab-labs" class="h-tab-pane">
+          <h4 style="font-size:13px; color:#08244d; margin-bottom:10px;">
+            <i class="fa-solid fa-file-medical"></i> Diagnostic Reports (Click any test to inspect complete findings)
+          </h4>
+          <div class="labs-cards-grid" id="labsCardsGrid">
+            <!-- Clickable Lab Cards rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 4: Revision & Modification Audit Trail -->
+        <div id="tab-audits" class="h-tab-pane">
+          <div class="audit-security-banner">
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <strong>TAMPER-PROOF AUDIT ENFORCEMENT</strong>
+              <p>Completed clinical entries are sealed. Corrections, dosage changes, and diagnoses amendments are strictly logged with staff identity, timestamp, and modification reason.</p>
+            </div>
+          </div>
+          <div class="table-container" style="margin-top:12px;">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th>REVISION TIMESTAMP</th>
+                  <th>AUTHORIZED STAFF</th>
+                  <th>MODIFIED SECTION</th>
+                  <th>ORIGINAL DATA</th>
+                  <th>CORRECTED DATA</th>
+                  <th>REASON FOR CHANGE</th>
+                </tr>
+              </thead>
+              <tbody id="auditsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer-actions">
+        <button class="btn-clear-filter" id="closeHistoryBottomBtn">Close Medical File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: CLICKABLE LAB REPORT VIEWER ================= -->
+  <div class="modal-overlay" id="labResultModal">
+    <div class="modal-window" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2 id="labModalTitle"><i class="fa-solid fa-microscope" style="color:#0284c7;"></i> Diagnostic Laboratory Result</h2>
+        <button class="close-modal-btn" id="closeLabModal">&times;</button>
+      </div>
+      <div style="padding: 20px;">
+        <div class="lab-report-card">
+          <div class="lab-header-bar">
+            <div>
+              <h3 id="labTestName">Complete Blood Count</h3>
+              <span id="labTestPatient" class="sub-text">Max (#PT-001) • Performed: 2026-10-15</span>
+            </div>
+            <span class="status-badge-green" id="labTestStatus">VERIFIED</span>
+          </div>
+
+          <div class="lab-table-container">
+            <table class="clinic-table" style="font-size:11.5px;">
+              <thead><tr><th>PARAMETER</th><th>RESULT</th><th>REF RANGE</th><th>INTERPRETATION</th></tr></thead>
+              <tbody id="labParametersBody"></tbody>
+            </table>
+          </div>
+
+          <div class="lab-interpretation-box">
+            <strong>Veterinary Interpretation:</strong>
+            <p id="labVetInterpretation" style="margin-top:4px; font-size:12px; color:#334155; line-height:1.4;">
+              Microscopic ear cytology confirmed 3+ Malassezia pachydermatis yeast organisms. Epithelial cells intact. No bacterial rods detected.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; margin-top:14px;">
+          <button class="btn-clear-filter" id="closeLabBottomBtn">Close Lab Result</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: RECORD NEW VACCINE (INVENTORY CONNECTED) ================= -->
+  <div class="modal-overlay" id="addVaccineModal">
+    <div class="modal-window" style="max-width: 650px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-syringe" style="color:#eab308;"></i> Administer &amp; Record Vaccine</h2>
+        <button class="close-modal-btn" id="closeAddVaxModal">&times;</button>
+      </div>
+
+      <form id="newVaccineForm" style="padding: 18px 24px;">
+        <input type="hidden" id="vaxPatientId" />
+
+        <!-- Inventory Deduction Warning / Sync Banner -->
+        <div class="inventory-sync-banner">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <div>
+            <strong>INVENTORY SYNCHRONIZATION ACTIVE</strong>
+            <p>Administering this vaccine will automatically deduct 1 unit/vial from your active stock in the Inventory module.</p>
+          </div>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label>Patient *</label>
+            <input type="text" id="vaxPetDisplay" readonly class="form-control" style="background:#f1f5f9;" />
+          </div>
+
+          <!-- Connected Vaccine SKU Selector -->
+          <div class="form-group">
+            <label>Vaccine Stock Item (Inventory Linked) *</label>
+            <select id="vaxInventorySelect" class="form-control" required>
+              <option value="INV-VAC-001" data-name="Vanguard 5-in-1 Canine" data-mfg="Zoetis" data-lot="VG-9945" data-exp="2027-08-15">
+                Vanguard 5-in-1 Canine (Zoetis) - Stock: 28 vials left
+              </option>
+              <option value="INV-VAC-002" data-name="Rabisin 1mL Rabies" data-mfg="Boehringer Ingelheim" data-lot="RB-3321" data-exp="2027-11-20">
+                Rabisin 1mL Rabies (Boehringer) - Stock: 15 vials left
+              </option>
+              <option value="INV-VAC-003" data-name="Felocell 4 Feline Core" data-mfg="Zoetis" data-lot="FC-1102" data-exp="2027-06-30">
+                Felocell 4 Feline Core (Zoetis) - Stock: 18 vials left
+              </option>
+              <option value="INV-VAC-004" data-name="Drontal Plus Deworming (Tablets)" data-mfg="Bayer/Elanco" data-lot="DP-7721" data-exp="2028-01-10">
+                Drontal Plus Deworming (Elanco) - Stock: 45 tabs left
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Dosage &amp; Route *</label>
+            <input type="text" id="vaxDose" required class="form-control" value="1.0 mL SubQ" />
+          </div>
+
+          <div class="form-group">
+            <label>Batch / Lot Number *</label>
+            <input type="text" id="vaxLot" required class="form-control" value="VG-9945" />
+          </div>
+
+          <div class="form-group">
+            <label>Manufacturer *</label>
+            <input type="text" id="vaxMfg" required class="form-control" value="Zoetis" />
+          </div>
+
+          <div class="form-group">
+            <label>Vaccine Expiry Date *</label>
+            <input type="date" id="vaxExpDate" required class="form-control" value="2027-08-15" />
+          </div>
+
+          <div class="form-group">
+            <label>Date Administered *</label>
+            <input type="date" id="vaxDateGiven" required class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label>Next Due Date *</label>
+            <input type="date" id="vaxNextDueDate" required class="form-control" />
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Attending Veterinarian *</label>
+            <select id="vaxVet" class="form-control" required>
+              <option value="Dr. Alexis Cruz, DVM">Dr. Alexis Cruz, DVM</option>
+              <option value="Dr. Alexander Virtuz, DVM">Dr. Alexander Virtuz, DVM</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Clinical Remarks / Injection Site</label>
+            <input type="text" id="vaxRemarks" class="form-control" placeholder="e.g. Injected Right Shoulder SubQ. Patient tolerated well." />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-clear-filter" id="cancelAddVaxBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action" style="background:#eab308; color:#08244d; font-weight:700;">
+            <i class="fa-solid fa-syringe"></i> Record &amp; Deduct 1 Unit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

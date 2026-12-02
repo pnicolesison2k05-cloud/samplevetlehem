@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --navy-dark: #082552;
+  --sidebar-dark: #08244d;
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-active: #12639d;
+  --button-blue: #7ba2cf;
+  --button-blue-hover: #678ebd;
+  --primary-blue: #3b71ca;
+  --light-input: #edf3fa;
+  --border-card: #1e293b;
+  --alert-red: #ff9494;
+  --alert-red-text: #8d1b1b;
+  --alert-yellow: #f8df93;
+  --alert-orange: #c44f00;
+}
+
+body {
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+/* Reusable Buttons & Inputs */
+.btn-primary {
+  width: 100%;
+  background-color: var(--button-blue);
+  color: #fff;
+  border: none;
+  padding: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--button-blue-hover);
+}
+
+.form-group {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input,
+.form-control {
+  width: 100%;
+  background-color: var(--light-input);
+  border: 1px solid #99b8dd;
+  padding: 10px 14px 10px 40px;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.input-wrapper input:focus {
+  border-color: #3b71ca;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: #506888;
+}

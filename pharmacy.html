@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Pharmacy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/pharmacy.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Pharmacy Operations &amp; Prescriptions</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="pharmacy-content">
+
+        <!-- Summary boxes -->
+        <section class="stats-row">
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="stat-details"><h4>Waiting to Dispense</h4><span class="stat-value" id="kpiPending">0</span><span class="stat-note">Pending prescriptions</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+            <div class="stat-details"><h4>Dispensed Today</h4><span class="stat-value" id="kpiToday">0</span><span class="stat-note">Handed to owners today</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-file-prescription"></i></div>
+            <div class="stat-details"><h4>All Prescriptions</h4><span class="stat-value" id="kpiTotal">0</span><span class="stat-note">Not archived</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-pills"></i></div>
+            <div class="stat-details"><h4>Medicines Low / Out</h4><span class="stat-value" id="kpiLow">0</span><span class="stat-note" id="kpiLowNote">Check Inventory</span></div></div>
+        </section>
+
+        <!-- Filters -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="rxSearchInput" placeholder="Search prescription no., patient, owner or medicine..." />
+            </div>
+            <div class="custom-select-wrapper">
+              <select id="rxStatusFilter">
+                <option value="OPEN">All (not archived)</option>
+                <option value="PENDING">Pending</option>
+                <option value="DISPENSED">Dispensed</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="ARCHIVED">Archived</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <button type="button" class="btn-clear-filter" id="rxClearBtn"><i class="fa-solid fa-rotate-left"></i><span>Clear</span></button>
+          </div>
+          <button type="button" class="btn-primary-action" id="openNewRxBtn"><i class="fa-solid fa-file-circle-plus"></i><span>New Prescription</span></button>
+        </div>
+
+        <!-- Prescription registry -->
+        <div class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-file-prescription records-folder-icon"></i>
+              <h3>Prescription Registry (<span id="rxCounter">0</span>)</h3>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">No.</th>
+                  <th>Prescription No.</th>
+                  <th>Patient &amp; Owner</th>
+                  <th>Medicine</th>
+                  <th>Dosage &amp; Instructions</th>
+                  <th>Veterinarian</th>
+                  <th>Status</th>
+                  <th style="text-align:center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL: NEW / EDIT PRESCRIPTION ================= -->
+  <div class="modal-overlay" id="rxFormModal">
+    <div class="modal-window" style="max-width: 680px;">
+      <div class="modal-header">
+        <h2 id="rxFormTitle"><i class="fa-solid fa-file-circle-plus"></i> New Prescription</h2>
+        <button type="button" class="close-modal-btn" data-close="rxFormModal">&times;</button>
+      </div>
+      <form id="rxForm" style="padding: 18px 24px;">
+        <input type="hidden" id="rxEditId" />
+        <h4 class="form-section-title"><i class="fa-solid fa-paw"></i> Patient</h4>
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Registered Patient (Name or ID) *</label>
+            <select id="rxPatient" class="form-control" required></select>
+          </div>
+          <div class="form-group"><label>Owner</label><input type="text" id="rxOwner" class="form-control autofilled" readonly /></div>
+          <div class="form-group"><label>Prescribing Veterinarian *</label><select id="rxVet" class="form-control" required></select></div>
+        </div>
+
+        <h4 class="form-section-title"><i class="fa-solid fa-pills"></i> Medicine</h4>
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Medicine from Inventory *</label>
+            <select id="rxMed" class="form-control" required></select>
+            <small class="picker-hint" id="rxStockHint">Stock is taken from the oldest batch first (First In, First Out) when you dispense.</small>
+          </div>
+          <div class="form-group"><label>Quantity to Dispense *</label><input type="number" id="rxQty" class="form-control" min="1" value="1" required /></div>
+          <div class="form-group"><label>Duration *</label>
+            <select id="rxDuration" class="form-control" required>
+              <option>3 days</option><option>5 days</option><option selected>7 days</option><option>10 days</option><option>14 days</option><option>21 days</option><option>30 days</option><option>Until finished</option>
+            </select></div>
+          <div class="form-group"><label>Amount per Dose *</label>
+            <select id="rxAmount" class="form-control" required>
+              <option>1/2 tablet or capsule</option><option selected>1 tablet or capsule</option><option>2 tablets or capsules</option>
+              <option>1 mL</option><option>2 mL</option><option>5 mL</option><option>4 drops</option><option>1/2 teaspoon</option><option>1 teaspoon</option><option>Apply a thin layer</option><option>1 injection</option>
+            </select></div>
+          <div class="form-group"><label>How Often *</label>
+            <select id="rxFreq" class="form-control" required>
+              <option>once daily</option><option selected>twice daily</option><option>three times daily</option><option>every 8 hours</option><option>every 12 hours</option><option>only when needed</option>
+            </select></div>
+          <div class="form-group" style="grid-column: span 2;"><label>Special Instructions</label>
+            <select id="rxInstr" class="form-control">
+              <option value="">None</option><option>after meals</option><option>before meals</option><option>with food</option><option>mixed in wet food</option><option>in the affected area only</option>
+            </select></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-clear-filter" data-close="rxFormModal">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> <span id="rxFormSubmit">Save Prescription</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: VIEW PRESCRIPTION ================= -->
+  <div class="modal-overlay" id="rxViewModal">
+    <div class="modal-window" style="max-width: 560px;">
+      <div class="modal-header">
+        <h2 id="rxViewTitle"><i class="fa-solid fa-file-prescription"></i> Prescription</h2>
+        <button type="button" class="close-modal-btn" data-close="rxViewModal">&times;</button>
+      </div>
+      <div style="padding: 16px 24px 8px;"><div class="overview-card" id="rxViewInfo"></div></div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-clear-filter" data-close="rxViewModal">Close</button>
+        <button type="button" class="btn-primary-action" id="rxViewPrintBtn"><i class="fa-solid fa-print"></i> Print Label</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pharmacy.js"></script>
+</body>
+</html>

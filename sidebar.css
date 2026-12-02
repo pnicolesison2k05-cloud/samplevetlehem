@@ -1,0 +1,92 @@
+/* =====================================================================
+   sidebar.css - Hamburger-style (slide-in) sidebar. See sidebar.js
+   Loaded LAST so it overrides the fixed sidebar in dashboard.css.
+   ===================================================================== */
+
+/* The sidebar becomes a slide-in drawer that sits above the page */
+body.has-hamburger .app-container .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  transform: translateX(-105%);
+  transition: transform 0.28s ease;
+  box-shadow: none;
+  visibility: hidden;                 /* keeps hidden menu out of tab order */
+}
+
+body.has-hamburger.sidebar-open .app-container .sidebar {
+  transform: translateX(0);
+  box-shadow: 8px 0 30px rgba(8, 37, 82, 0.35);
+  visibility: visible;
+}
+
+/* The workspace now uses the full width */
+body.has-hamburger .main-wrapper { width: 100%; }
+
+/* Dark overlay */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 37, 82, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 1900;
+}
+body.sidebar-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+
+/* Top bar: hamburger + title grouped on the left */
+.topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+.hamburger-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.hamburger-btn:hover { background: #eff6ff; border-color: #3b71ca; }
+.hamburger-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #082552;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+/* Turns into an X while the menu is open */
+.hamburger-btn.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.is-open span:nth-child(2) { opacity: 0; }
+.hamburger-btn.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Close (X) button inside the sidebar */
+.sidebar-header { position: relative; }
+.sidebar-close-btn {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sidebar-close-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* Not needed when printing */
+@media print {
+  .hamburger-btn, .sidebar-overlay { display: none !important; }
+}

@@ -1,0 +1,202 @@
+/* =====================================================================
+   notify.css - styles for toasts and the bell dropdown (see notify.js)
+   ===================================================================== */
+
+/* ----- Toast stack (top-right corner) ----- */
+.notify-container {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 36px));
+  pointer-events: none;
+}
+
+.notify-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fff;
+  border-left: 5px solid var(--notify-color);
+  border-radius: 10px;
+  padding: 12px 34px 14px 14px;
+  box-shadow: 0 10px 28px rgba(8, 37, 82, 0.2);
+  overflow: hidden;
+  pointer-events: auto;
+  animation: notifyIn 0.28s ease;
+}
+
+.notify-toast.notify-leaving { animation: notifyOut 0.25s ease forwards; }
+
+.notify-success { --notify-color: #16a34a; }
+.notify-error   { --notify-color: #dc2626; }
+.notify-warning { --notify-color: #f59e0b; }
+.notify-info    { --notify-color: #3b71ca; }
+
+/* Round coloured badge behind the toast icon */
+.notify-icon-wrap {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--notify-color) 14%, #fff);
+}
+.notify-icon { color: var(--notify-color); font-size: 17px; }
+.notify-body strong { display: block; font-size: 13px; color: #0f172a; }
+.notify-body p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #475569;
+  white-space: pre-line;      /* keeps \n line breaks from messages */
+  word-break: break-word;
+}
+
+.notify-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.notify-close:hover { color: #0f172a; }
+
+/* Countdown bar at the bottom of each toast */
+.notify-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--notify-color);
+  opacity: 0.55;
+  transform-origin: left;
+  animation: notifyBar linear forwards;
+}
+
+@keyframes notifyIn  { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes notifyOut { to   { opacity: 0; transform: translateX(40px); } }
+@keyframes notifyBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* ----- Bell badge + dropdown ----- */
+.notify-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: none;
+  place-items: center;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.notify-panel {
+  display: none;
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 30px);
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(8, 37, 82, 0.22);
+  z-index: 9999;
+  overflow: hidden;
+}
+.notify-panel.open { display: block; }
+
+.notify-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f1f5f9;
+  font-size: 13px;
+  color: #0f172a;
+}
+.notify-panel-head button {
+  border: none;
+  background: none;
+  color: #3b71ca;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 10px;
+}
+.notify-panel-head button:hover { text-decoration: underline; }
+
+.notify-list { max-height: 340px; overflow-y: auto; }
+
+.notify-item {
+  display: flex;
+  gap: 10px;
+  padding: 11px 14px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12px;
+}
+.notify-item.unread { background: #eff6ff; }
+.notify-item strong { color: #0f172a; font-size: 12px; }
+.notify-item p { color: #475569; margin-top: 1px; white-space: pre-line; word-break: break-word; }
+.notify-item small { color: #94a3b8; font-size: 10px; }
+.notify-item-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--notify-color) 14%, #fff);
+  color: var(--notify-color);
+}
+
+.notify-success-text { color: #16a34a; }
+.notify-error-text   { color: #dc2626; }
+.notify-warning-text { color: #f59e0b; }
+.notify-info-text    { color: #3b71ca; }
+
+.notify-empty { padding: 28px 14px; text-align: center; color: #94a3b8; font-size: 12px; }
+.notify-empty i { font-size: 26px; margin-bottom: 8px; }
+
+@media (max-width: 480px) {
+  .notify-container { top: 10px; right: 10px; }
+}
+
+/* ----- Bell button (top bar) ----- */
+.icon-notification-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.icon-notification-btn:hover { transform: translateY(-1px); }
+/* The bell gently rings while there are unread notifications */
+.icon-notification-btn.has-unread i { animation: bellRing 2.4s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes bellRing {
+  0%, 60%, 100% { transform: rotate(0); }
+  66% { transform: rotate(14deg); }
+  72% { transform: rotate(-12deg); }
+  78% { transform: rotate(8deg); }
+  84% { transform: rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .icon-notification-btn.has-unread i { animation: none; } }

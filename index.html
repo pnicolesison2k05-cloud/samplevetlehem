@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+  <div class="login-page-container">
+    <!-- Blue Wave Background SVG -->
+    <div class="wave-background">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M 0,0 L 660,0 C 550,150 560,300 700,450 C 820,580 500,750 480,900 L 1440,900 L 1440,0 Z" fill="#082552" />
+      </svg>
+    </div>
+
+    <div class="login-wrapper">
+      <!-- Left Branding -->
+      <div class="login-left">
+        <div class="clinic-logo-emblem">
+          <div class="emblem-graphic">
+            <i class="fa-solid fa-hospital house-icon"></i>
+            <i class="fa-solid fa-dog dog-icon"></i>
+            <i class="fa-solid fa-cat cat-icon"></i>
+          </div>
+          <div class="ribbon-banner"><span>BETHLEHEM</span></div>
+          <div class="banner-subtext">
+            <span class="estd">• ESTD •</span>
+            <span class="category">DOGS &amp; CATS</span>
+            <span class="year">“2005”</span>
+          </div>
+          <h2 class="clinic-title">ANIMAL CLINIC</h2>
+        </div>
+        <p class="copyright">© 2026 Bethlehem Animal Clinic</p>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="login-right">
+        <div class="login-card">
+          <div class="paw-badge"><i class="fa-solid fa-paw"></i></div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="username" placeholder="Enter username" autocomplete="username" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required />
+                <button type="button" class="toggle-password" id="togglePassword">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-container">
+                <input type="checkbox" id="remember-me" checked />
+                <span>Remember me</span>
+              </label>
+              <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary">Log In</button>
+
+            <!-- Clickable Footer Links -->
+            <div class="login-footer">
+              <a href="javascript:void(0)" id="openAuthModalBtn">Authorized Personnel Only</a>
+              <span class="divider">|</span>
+              <a href="javascript:void(0)" id="openPrivacyModalBtn">Privacy Policy</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1: AUTHORIZED PERSONNEL ONLY ================= -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-window info-modal-window">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-shield-halved" style="color:#0284c7;"></i> System Authorization Notice</h2>
+        <button class="close-modal-btn" id="closeAuthModal">&times;</button>
+      </div>
+      <div class="info-modal-body">
+        <div class="info-warning-banner">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>RESTRICTED ACCESS WARNING</strong>
+            <p>This Management Information System is strictly for authorized clinic personnel and registered clients.</p>
+          </div>
+        </div>
+
+        <div class="policy-section">
+          <h4>1. Authorized Users</h4>
+          <p>Only licensed veterinarians, certified vet technicians, front-desk receptionists, clinic administrators, and registered pet owners are permitted to access their designated modules.</p>
+        </div>
+
+        <div class="policy-section">
+          <h4>2. Security &amp; Activity Auditing</h4>
+          <p>All login attempts, database modifications, prescription records, and client file access are continuously monitored, timestamped, and stored with corresponding IP addresses in the clinic's audit trail.</p>
+        </div>
+
+        <div class="policy-section">
+          <h4>3. Legal Notice</h4>
+          <p>Unauthorized access, data tampering, password sharing, or fraudulent attempts to access confidential veterinary medical records is strictly prohibited and subject to legal prosecution under the <strong>Philippine Cybercrime Prevention Act of 2012 (R.A. 10175)</strong>.</p>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <button class="btn-primary" id="confirmAuthModalBtn" style="width: auto; padding: 8px 24px;">I Understand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: DATA PRIVACY POLICY ================= -->
+  <div class="modal-overlay" id="privacyModal">
+    <div class="modal-window info-modal-window">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-user-shield" style="color:#16a34a;"></i> Data Privacy Policy (R.A. 10173)</h2>
+        <button class="close-modal-btn" id="closePrivacyModal">&times;</button>
+      </div>
+      <div class="info-modal-body">
+        <div class="privacy-intro">
+          <p><strong>Bethlehem Animal Clinic</strong> is committed to safeguarding personal and clinical data in compliance with the <strong>Philippine Data Privacy Act of 2012 (Republic Act No. 10173)</strong>.</p>
+        </div>
+
+        <div class="policy-section">
+          <h4>1. What We Collect</h4>
+          <ul>
+            <li><strong>Owner Information:</strong> Full name, mobile contact numbers, and residential address.</li>
+            <li><strong>Patient Data:</strong> Pet name, breed, age, vaccination history, diagnostic charts, surgical/confinement history, and prescribed medications.</li>
+          </ul>
+        </div>
+
+        <div class="policy-section">
+          <h4>2. Purpose of Processing</h4>
+          <p>Information is collected exclusively for veterinary medical diagnosis, rabies vaccination compliance tracking, inpatient ward care, prescription safety, and appointment scheduling.</p>
+        </div>
+
+        <div class="policy-section">
+          <h4>3. Data Protection &amp; Confidentiality</h4>
+          <p>Your data is stored in encrypted clinic servers. We never sell, lease, or disclose owner or pet records to commercial third parties without explicit written consent.</p>
+        </div>
+
+        <div class="policy-section">
+          <h4>4. Your Rights as a Pet Owner</h4>
+          <p>You have the right to request a physical or digital copy of your pet's medical record, update contact details, or request correction of erroneous clinical entries.</p>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <button class="btn-primary" id="confirmPrivacyModalBtn" style="width: auto; padding: 8px 24px;">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

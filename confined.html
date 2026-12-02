@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Confined Patients</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/confined.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Ward In-Patients &amp; Confinement</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="confined-content">
+
+        <!-- Ward Colors Legend Bar -->
+        <div class="ward-legend-container">
+          <div class="legend-title"><i class="fa-solid fa-palette"></i> Ward Status Legend:</div>
+          <div class="legend-badges-row">
+            <div class="legend-pill pill-available"><span class="dot"></span> Available (<span id="countAvail">6</span>)</div>
+            <div class="legend-pill pill-occupied"><span class="dot"></span> Occupied (<span id="countOcc">3</span>)</div>
+            <div class="legend-pill pill-isolation"><span class="dot"></span> Isolation / Contagious (<span id="countIso">1</span>)</div>
+            <div class="legend-pill pill-reserved"><span class="dot"></span> Reserved (<span id="countRes">1</span>)</div>
+            <div class="legend-pill pill-cleaning"><span class="dot"></span> Under Cleaning / Sanitizing (<span id="countClean">1</span>)</div>
+          </div>
+          <button class="btn-primary-action" id="openAdmitModalBtn">
+            <i class="fa-solid fa-hospital-user"></i><span>+ Admit New Inpatient</span>
+          </button>
+        </div>
+
+        <!-- 12 Ward Cages Grid (cages only - click a cage to open its file / admit / free it up) -->
+        <div class="content-card" style="padding: 18px;">
+          <div class="card-header-bar" style="padding: 0 0 12px 0; background: none; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px;">
+            <h3 style="font-size: 13.5px; font-weight: 700; color: #08244d;">
+              <i class="fa-solid fa-cubes-stacked" style="color: #3b71ca; margin-right: 6px;"></i> Active Hospital Cages &amp; Isolation Ward
+            </h3>
+            <span class="sub-text" style="font-weight: 600;">Click any cage to view or manage status</span>
+          </div>
+
+          <div class="cages-grid" id="cagesGrid">
+            <!-- 12 Cages injected dynamically via confined.js -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL 1: ADMIT NEW PATIENT ================= -->
+  <div class="modal-overlay" id="admitModal">
+    <div class="modal-window" style="max-width: 660px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-hospital-user"></i> Hospital Inpatient Admission</h2>
+        <button class="close-modal-btn" id="closeAdmitModal">&times;</button>
+      </div>
+
+      <form id="admitForm" style="padding: 18px 24px;">
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label>Patient Name *</label>
+            <input type="text" id="admitPet" required class="form-control" placeholder="e.g. Charlie" />
+          </div>
+
+          <div class="form-group">
+            <label>Species &amp; Breed *</label>
+            <input type="text" id="admitSpecies" required class="form-control" placeholder="e.g. Dog (Poodle)" />
+          </div>
+
+          <div class="form-group">
+            <label>Owner Full Name *</label>
+            <input type="text" id="admitOwner" required class="form-control" placeholder="e.g. Juan Carlos" />
+          </div>
+
+          <div class="form-group">
+            <label>Contact Phone Number *</label>
+            <input type="text" id="admitContact" required class="form-control" placeholder="09xxxxxxxxx" />
+          </div>
+
+          <div class="form-group">
+            <label>Admission Date &amp; Time *</label>
+            <input type="datetime-local" id="admitDateTime" required class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label>Assign to Cage *</label>
+            <select id="admitCageSelect" class="form-control" required>
+              <!-- Populated with currently Available cages -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Ward Classification *</label>
+            <select id="admitWardType" class="form-control" required>
+              <option value="OCCUPIED">Regular Confinement (Occupied)</option>
+              <option value="ISOLATION">Isolation Ward (Contagious / Viral)</option>
+              <option value="RESERVED">Post-Surgery Holding (Reserved)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Attending Veterinarian *</label>
+            <select id="admitVet" class="form-control" required>
+              <option value="Dr. Alexis Cruz, DVM">Dr. Alexis Cruz, DVM</option>
+              <option value="Dr. Alexander Virtuz, DVM">Dr. Alexander Virtuz, DVM</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Reason for Admission &amp; Diagnosis *</label>
+            <input type="text" id="admitDiagnosis" required class="form-control" placeholder="e.g. Acute Gastroenteritis, IV Fluid Rehydration" />
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Initial Inpatient Treatment Protocol *</label>
+            <textarea id="admitTreatment" required class="form-control" rows="2" placeholder="e.g. LRS IV @ 30ml/hr, Ondansetron 0.2mg/kg IV BID, NPO for 12 hours..."></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn-clear-filter" id="cancelAdmitBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Confirm Admission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: 360° INPATIENT COMPREHENSIVE CLINICAL CHART ================= -->
+  <div class="modal-overlay" id="inpatientChartModal">
+    <div class="modal-window inpatient-chart-window">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-file-waveform" style="color:#0284c7;"></i> Inpatient Clinical Monitoring File</h2>
+        <button class="close-modal-btn" id="closeChartModal">&times;</button>
+      </div>
+
+      <!-- Blue Inpatient Banner -->
+      <div class="modal-blue-banner" style="margin: 12px 20px 8px 20px;">
+        <div class="banner-left">
+          <h2 id="chartPetName">Veerus</h2>
+          <p id="chartSubDetails">Doberman (Dog) • Owner: Nicole Sison (09357046343)</p>
+          <span id="chartCagePill" class="profile-status-pill">Cage 03 (Isolation)</span>
+        </div>
+        <div class="banner-stat-boxes">
+          <div class="mini-box"><span>ADMITTED</span><strong id="chartAdmitDate">2026-10-14</strong></div>
+          <div class="mini-box"><span>VET</span><strong id="chartVetShort">Dr. Cruz</strong></div>
+          <div class="mini-box"><span>DAYS</span><strong id="chartConfinementDays">2 Days</strong></div>
+        </div>
+      </div>
+
+      <!-- Inpatient Monitoring Tabs -->
+      <div class="inpatient-tabs-bar">
+        <button class="ip-tab active" data-tab="tab-ip-overview"><i class="fa-solid fa-circle-info"></i> Admission &amp; Protocol</button>
+        <button class="ip-tab" data-tab="tab-ip-vitals"><i class="fa-solid fa-heart-pulse"></i> Vital Signs Log (<span id="vitalsCount">2</span>)</button>
+        <button class="ip-tab" data-tab="tab-ip-meds"><i class="fa-solid fa-pills"></i> Medication Administration (<span id="medsCount">3</span>)</button>
+        <button class="ip-tab" data-tab="tab-ip-notes"><i class="fa-solid fa-notes-medical"></i> Progress Notes (<span id="notesCount">1</span>)</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="inpatient-tab-content-body">
+        
+        <!-- Tab 1: Overview & Protocol -->
+        <div id="tab-ip-overview" class="ip-tab-pane active">
+          <div class="inpatient-grid-overview">
+            <div class="overview-card">
+              <h4><i class="fa-solid fa-stethoscope"></i> Clinical Diagnosis</h4>
+              <div class="detail-row"><span>Primary Diagnosis:</span> <strong id="chartDiagnosis" style="color:#991b1b;">Parvovirus Enteritis</strong></div>
+              <div class="detail-row"><span>Attending Veterinarian:</span> <strong id="chartAttendingVet">Dr. Alexis Cruz, DVM</strong></div>
+              <div class="detail-row"><span>Assigned Ward Cage:</span> <strong id="chartCageFull">CAGE 03 (Isolation)</strong></div>
+              <div class="detail-row"><span>Admission Date:</span> <strong id="chartAdmitFull">2026-10-14 08:30 AM</strong></div>
+            </div>
+            <div class="overview-card">
+              <h4><i class="fa-solid fa-clipboard-check"></i> Standing Treatment Protocol</h4>
+              <p id="chartTreatmentText" style="font-size: 12px; line-height: 1.5; color: #334155;">
+                IV Fluid Therapy with 0.9% NaCl + Potassium supplement @ 25ml/hr. Metoclopramide CRI. Daily fecal smear and CBC monitoring. Strict isolation barrier nursing.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Vitals Signs Log -->
+        <div id="tab-ip-vitals" class="ip-tab-pane">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h4 style="font-size:12.5px; color:#08244d;">Hourly / Shift Vitals Monitoring</h4>
+            <button class="btn-primary-action" id="btnQuickAddVitals" style="padding:5px 10px; font-size:11px;">
+              <i class="fa-solid fa-plus"></i> Record Vitals
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead><tr><th>TIMESTAMP</th><th>TEMP (°C)</th><th>HEART RATE</th><th>RESP RATE</th><th>WEIGHT</th><th>CAPILLARY REFILL / GUMS</th><th>STAFF</th></tr></thead>
+              <tbody id="chartVitalsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Medication Administration Sheet (MAR) -->
+        <div id="tab-ip-meds" class="ip-tab-pane">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h4 style="font-size:12.5px; color:#08244d;">Medication Administration Record</h4>
+            <button class="btn-primary-action" id="btnQuickAddMed" style="padding:5px 10px; font-size:11px; background:#0284c7;">
+              <i class="fa-solid fa-syringe"></i> Log Medication
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead><tr><th>DATE &amp; TIME</th><th>MEDICATION / FLUID</th><th>DOSE &amp; ROUTE</th><th>ADMINISTERED BY</th><th>OBSERVATIONS</th></tr></thead>
+              <tbody id="chartMedsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Clinical Progress Notes -->
+        <div id="tab-ip-notes" class="ip-tab-pane">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h4 style="font-size:12.5px; color:#08244d;">Veterinary Daily Progress Notes</h4>
+            <button class="btn-primary-action" id="btnQuickAddNote" style="padding:5px 10px; font-size:11px; background:#d97706;">
+              <i class="fa-solid fa-pen-nib"></i> Add Progress Note
+            </button>
+          </div>
+          <div id="chartNotesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-box-action btn-box-transfer" id="btnChartTransfer" title="Transfer to another cage">Transfer</button>
+        <button type="button" class="btn-box-action btn-box-discharge" id="btnChartDischarge" title="Discharge patient">Discharge</button>
+        <button class="btn-clear-filter" id="closeChartBottomBtn">Close Inpatient File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: RECORD VITALS ================= -->
+  <div class="modal-overlay" id="recordVitalsModal">
+    <div class="modal-window" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-heart-pulse" style="color:#16a34a;"></i> Record Inpatient Vitals</h2>
+        <button class="close-modal-btn" id="closeVitalsModal">&times;</button>
+      </div>
+      <form id="recordVitalsForm" style="padding: 18px 24px;">
+        <input type="hidden" id="vitalsPatientId" />
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label>Temperature (°C) *</label>
+            <input type="text" id="vitTemp" required class="form-control" placeholder="e.g. 38.6" />
+          </div>
+          <div class="form-group">
+            <label>Heart Rate (bpm) *</label>
+            <input type="text" id="vitHr" required class="form-control" placeholder="e.g. 115" />
+          </div>
+          <div class="form-group">
+            <label>Respiratory Rate (cpm) *</label>
+            <input type="text" id="vitRr" required class="form-control" placeholder="e.g. 24" />
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="text" id="vitWeight" class="form-control" placeholder="e.g. 22.0" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Capillary Refill Time &amp; Gums</label>
+            <input type="text" id="vitCrt" class="form-control" placeholder="e.g. Pink, CRT < 2 sec" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Staff Recording *</label>
+            <input type="text" id="vitStaff" required class="form-control" placeholder="e.g. Mark Santos (Tech)" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn-clear-filter" id="cancelVitalsBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Vitals</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: RECORD MEDICATION / TREATMENT ================= -->
+  <div class="modal-overlay" id="recordMedModal">
+    <div class="modal-window" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-syringe" style="color:#0284c7;"></i> Log Medication / Intravenous Fluid</h2>
+        <button class="close-modal-btn" id="closeMedModal">&times;</button>
+      </div>
+      <form id="recordMedForm" style="padding: 18px 24px;">
+        <input type="hidden" id="medPatientId" />
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Medication / Fluid Administered *</label>
+            <input type="text" id="medName" required class="form-control" placeholder="e.g. Ondansetron 4mg IV" />
+          </div>
+          <div class="form-group">
+            <label>Dosage &amp; Route *</label>
+            <input type="text" id="medRoute" required class="form-control" placeholder="e.g. 2mL IV Push" />
+          </div>
+          <div class="form-group">
+            <label>Administered By (Staff) *</label>
+            <input type="text" id="medStaff" required class="form-control" placeholder="Staff Name" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Patient Response / Remarks</label>
+            <input type="text" id="medRemarks" class="form-control" placeholder="e.g. No vomiting noted after administration" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn-clear-filter" id="cancelMedBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Log Medication</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: ADD PROGRESS NOTE ================= -->
+  <div class="modal-overlay" id="addNoteModal">
+    <div class="modal-window" style="max-width: 520px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-pen-nib" style="color:#d97706;"></i> Clinical Progress Note</h2>
+        <button class="close-modal-btn" id="closeNoteModal">&times;</button>
+      </div>
+      <form id="addNoteForm" style="padding: 18px 24px;">
+        <input type="hidden" id="notePatientId" />
+        <div class="form-group">
+          <label>Attending Veterinarian *</label>
+          <input type="text" id="noteVet" required class="form-control" placeholder="e.g. Dr. Alexis Cruz, DVM" />
+        </div>
+        <div class="form-group">
+          <label>Clinical Progress &amp; Observations *</label>
+          <textarea id="noteContent" required class="form-control" rows="4" placeholder="Record patient demeanor, appetite, stool/urine output, and updated orders..."></textarea>
+        </div>
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn-clear-filter" id="cancelNoteBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 6: TRANSFER CAGE ================= -->
+  <div class="modal-overlay" id="transferCageModal">
+    <div class="modal-window" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-right-left" style="color:#7c3aed;"></i> Transfer Patient to Another Cage</h2>
+        <button class="close-modal-btn" id="closeTransferModal">&times;</button>
+      </div>
+      <form id="transferCageForm" style="padding: 18px 24px;">
+        <input type="hidden" id="transferPatientId" />
+        <div class="form-group">
+          <label>Patient &amp; Current Location</label>
+          <input type="text" id="transferCurrentInfo" readonly class="form-control" style="background:#f1f5f9;" />
+        </div>
+        <div class="form-group">
+          <label>Select Destination Cage *</label>
+          <select id="transferNewCageSelect" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Destination Ward Classification *</label>
+          <select id="transferWardType" class="form-control" required>
+            <option value="OCCUPIED">Regular Recovery Cage (Occupied)</option>
+            <option value="ISOLATION">Isolation Ward (Contagious)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reason for Transfer *</label>
+          <input type="text" id="transferReason" required class="form-control" placeholder="e.g. Upgraded to larger cage / moved to regular ward" />
+        </div>
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-clear-filter" id="cancelTransferBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action" style="background:#7c3aed;">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> Transfer Cage
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 7: COMPREHENSIVE DISCHARGE PATIENT ================= -->
+  <div class="modal-overlay" id="dischargeModal">
+    <div class="modal-window" style="max-width: 620px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-door-open" style="color:#dc2626;"></i> Patient Inpatient Discharge Summary</h2>
+        <button class="close-modal-btn" id="closeDischargeModal">&times;</button>
+      </div>
+      <form id="dischargeForm" style="padding: 18px 24px;">
+        <input type="hidden" id="dischargePatientId" />
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label>Discharging Patient</label>
+            <input type="text" id="dischargePetInfo" readonly class="form-control" style="background:#f1f5f9;" />
+          </div>
+          <div class="form-group">
+            <label>Discharge Date &amp; Time *</label>
+            <input type="datetime-local" id="dischargeDateTime" required class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Condition Upon Discharge *</label>
+            <select id="dischargeCondition" class="form-control" required>
+              <option value="Fully Recovered">Fully Recovered / Vitals Stable</option>
+              <option value="Clinically Improved">Clinically Improved (Outpatient Care)</option>
+              <option value="Guarded">Guarded</option>
+              <option value="DAMA">Discharged Against Medical Advice (DAMA)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Follow-Up Schedule Date</label>
+            <input type="date" id="dischargeFollowUp" class="form-control" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Final Clinical Diagnosis *</label>
+            <input type="text" id="dischargeFinalDiag" required class="form-control" placeholder="e.g. Resolved Gastroenteritis" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Take-Home Medications &amp; Dosages *</label>
+            <textarea id="dischargeMeds" required class="form-control" rows="2" placeholder="e.g. Probiotics 1 cap daily for 7 days, Metronidazole 125mg BID 5 days..."></textarea>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Home Care Instructions &amp; Dietary Advice *</label>
+            <textarea id="dischargeHomeCare" required class="form-control" rows="2" placeholder="e.g. Bland diet (boiled chicken & rice), monitor hydration, return if vomiting recurs..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-clear-filter" id="cancelDischargeBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action" style="background:#dc2626;">
+            <i class="fa-solid fa-check"></i> Complete Discharge
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/confined.js"></script>
+</body>
+</html>

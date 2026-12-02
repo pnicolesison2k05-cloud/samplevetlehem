@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Consultations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/consultations.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Clinic Consultation Records</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="consultations-content">
+        
+        <!-- Controls Bar -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="consultSearchInput" placeholder="Search Case ID, Pet, Owner, Diagnosis..." />
+            </div>
+
+            <!-- Date Filter (Today, This Week, This Month, Custom) -->
+            <div class="custom-select-wrapper">
+              <select id="dateFilter">
+                <option value="ALL">All Dates</option>
+                <option value="TODAY">Today</option>
+                <option value="THIS_WEEK">This Week</option>
+                <option value="THIS_MONTH">This Month</option>
+                <option value="CUSTOM">Custom Date Range...</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <!-- Custom Date Range Inputs (Shown when CUSTOM is selected) -->
+            <div id="customDateRangeBox" class="custom-date-range-box" style="display: none;">
+              <input type="date" id="customStartDate" title="Start Date" />
+              <span>to</span>
+              <input type="date" id="customEndDate" title="End Date" />
+            </div>
+
+            <!-- Status Filter (Draft, Completed, Finalized) -->
+            <div class="custom-select-wrapper">
+              <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Completed">Completed</option>
+                <option value="Finalized">Finalized</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <!-- Attending Veterinarian Filter -->
+            <div class="custom-select-wrapper">
+              <select id="vetFilter">
+                <option value="ALL">All Veterinarians</option>
+                <option value="Dr. Alexis Cruz, DVM">Dr. Alexis Cruz, DVM</option>
+                <option value="Dr. Alexander Virtuz, DVM">Dr. Alexander Virtuz, DVM</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <button id="clearConsultFilterBtn" class="btn-clear-filter">
+              <i class="fa-solid fa-rotate-left"></i><span>Clear</span>
+            </button>
+          </div>
+
+          <button class="btn-primary-action" id="openAddConsultBtn">
+            <i class="fa-solid fa-notes-medical"></i><span>Add New Consultation</span>
+          </button>
+        </div>
+
+        <!-- Consultations Table Card -->
+        <div class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-stethoscope" style="color: #0284c7; font-size: 16px;"></i>
+              <h3>Clinical Consultation Registry (<span id="consultCounter">3</span>)</h3>
+            </div>
+            <div class="status-legend-chips">
+              <span class="chip-badge st-draft">DRAFT</span>
+              <span class="chip-badge st-completed">COMPLETED</span>
+              <span class="chip-badge st-finalized">FINALIZED</span>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">NO.</th>
+                  <th>CASE NO. &amp; DATE</th>
+                  <th>PATIENT &amp; OWNER</th>
+                  <th>PRIMARY DIAGNOSIS</th>
+                  <th>LABS PERFORMED</th>
+                  <th>ATTENDING VET</th>
+                  <th>STATUS</th>
+                  <th style="text-align: center;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="consultationTableBody">
+                <!-- Rows injected dynamically via consultations.js with continuous numbering -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL 1: READ-ONLY VIEW CONSULTATION ================= -->
+  <div class="modal-overlay" id="viewConsultModal">
+    <div class="modal-window" style="max-width: 680px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-file-waveform" style="color: #0284c7;"></i> Consultation Case File</h2>
+        <button class="close-modal-btn" id="closeViewModal">&times;</button>
+      </div>
+
+      <div style="padding: 20px;">
+        <!-- Banner Header -->
+        <div class="modal-blue-banner" style="margin: 0 0 16px 0;">
+          <div class="banner-left">
+            <h2 id="viewCaseId">CAS-001</h2>
+            <p id="viewPatientHeader">Max • Golden Retriever (Dog) | Owner: Juan Carlos</p>
+            <span id="viewStatusBadge" class="profile-status-pill">Finalized</span>
+          </div>
+          <div class="banner-stat-boxes">
+            <div class="mini-box"><span>DATE</span><strong id="viewDate">2026-10-15</strong></div>
+            <div class="mini-box"><span>VET</span><strong id="viewVetShort">Dr. Cruz</strong></div>
+          </div>
+        </div>
+
+        <div class="consult-view-grid">
+          <!-- Vitals Summary Card -->
+          <div class="consult-detail-card">
+            <h4><i class="fa-solid fa-heart-pulse"></i> Clinical Examination &amp; Vitals</h4>
+            <div class="detail-row"><span>Weight:</span> <strong id="viewWeight">28.5 kg</strong></div>
+            <div class="detail-row"><span>Temperature:</span> <strong id="viewTemp">38.7 °C</strong></div>
+            <div class="detail-row"><span>Heart Rate:</span> <strong id="viewHr">110 bpm</strong></div>
+            <div class="detail-row"><span>Chief Complaint:</span> <strong id="viewComplaint">Frequent head shaking, scratching ears.</strong></div>
+          </div>
+
+          <!-- Diagnosis & Treatment Card -->
+          <div class="consult-detail-card">
+            <h4><i class="fa-solid fa-microscope"></i> Diagnosis &amp; Laboratory</h4>
+            <div class="detail-row"><span>Primary Diagnosis:</span> <strong id="viewDiagnosis" style="color: #08244d;">Otitis Externa</strong></div>
+            <div class="detail-row"><span>Prognosis:</span> <strong id="viewPrognosis" style="color: #16a34a;">Favorable</strong></div>
+            <div class="detail-row"><span>Attending Veterinarian:</span> <strong id="viewVet">Dr. Alexis Cruz, DVM</strong></div>
+            <div style="margin-top: 8px;">
+              <span style="font-size: 11px; color: #64748b;">Laboratory Performed:</span>
+              <div id="viewLabsContainer" style="margin-top: 4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Treatment Notes Full Row -->
+        <div class="treatment-notes-box">
+          <h4><i class="fa-solid fa-prescription"></i> Treatment Protocol &amp; Prescriptions</h4>
+          <p id="viewTreatmentNotes" style="font-size: 12.5px; line-height: 1.5; color: #334155; margin-top: 6px;">
+            Cleaned both ears with antiseptic flush. Prescribed Otic Suspension drops 4 drops BID for 14 days. Advised follow-up cleaning after 2 weeks.
+          </p>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; margin-top: 16px;">
+          <button class="btn-clear-filter" id="closeViewBottomBtn">Close Case File</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ADD / EDIT CONSULTATION (2 TABS + LABS DROPDOWN) ================= -->
+  <div class="modal-overlay" id="addEditConsultModal">
+    <div class="modal-window" style="max-width: 720px;">
+      <div class="modal-header">
+        <h2 id="modalFormTitle"><i class="fa-solid fa-notes-medical"></i> Add New Consultation</h2>
+        <button class="close-modal-btn" id="closeAddEditModal">&times;</button>
+      </div>
+
+      <form id="consultForm" style="padding: 18px 24px;">
+        <input type="hidden" id="formCaseId" />
+        <input type="hidden" id="formMode" value="ADD" />
+
+        <!-- 2 Information Tabs Inside Add/Edit Modal -->
+        <div class="consult-modal-tabs">
+          <button type="button" class="c-tab active" data-tab="tab-vitals">
+            <i class="fa-solid fa-heart-pulse"></i> 1. Examination &amp; Vitals
+          </button>
+          <button type="button" class="c-tab" data-tab="tab-diag">
+            <i class="fa-solid fa-stethoscope"></i> 2. Diagnosis, Labs &amp; Treatment
+          </button>
+        </div>
+
+        <div class="consult-tab-body">
+          
+          <!-- TAB 1: Clinical Examination & Vitals -->
+          <div id="tab-vitals" class="consult-tab-pane active">
+            <div class="modal-form-grid">
+              <div class="form-group">
+                <label>Patient Name *</label>
+                <input type="text" id="formPet" required class="form-control" placeholder="e.g. Max" />
+              </div>
+
+              <div class="form-group">
+                <label>Species &amp; Breed *</label>
+                <input type="text" id="formSpecies" required class="form-control" placeholder="e.g. Dog (Golden Retriever)" />
+              </div>
+
+              <div class="form-group">
+                <label>Owner Name *</label>
+                <input type="text" id="formOwner" required class="form-control" placeholder="e.g. Juan Carlos" />
+              </div>
+
+              <div class="form-group">
+                <label>Consultation Date *</label>
+                <input type="date" id="formDate" required class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label>Weight (kg)</label>
+                <input type="text" id="formWeight" class="form-control" placeholder="e.g. 28.5 kg" />
+              </div>
+
+              <div class="form-group">
+                <label>Temperature (°C)</label>
+                <input type="text" id="formTemp" class="form-control" placeholder="e.g. 38.5 °C" />
+              </div>
+
+              <div class="form-group">
+                <label>Heart Rate (bpm)</label>
+                <input type="text" id="formHr" class="form-control" placeholder="e.g. 110 bpm" />
+              </div>
+
+              <div class="form-group">
+                <label>Mucous Membrane / Hydration</label>
+                <input type="text" id="formHydration" class="form-control" placeholder="e.g. Pink, CRT < 2s" />
+              </div>
+
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Chief Complaint / Symptoms History *</label>
+                <textarea id="formComplaint" required class="form-control" rows="2" placeholder="Describe symptoms, duration, and patient behavior..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Diagnosis, Labs & Treatment -->
+          <div id="tab-diag" class="consult-tab-pane">
+            <div class="modal-form-grid">
+              <div class="form-group">
+                <label>Primary Diagnosis *</label>
+                <input type="text" id="formDiagnosis" required class="form-control" placeholder="e.g. Otitis Externa secondary to Malassezia" />
+              </div>
+
+              <div class="form-group">
+                <label>Prognosis *</label>
+                <select id="formPrognosis" class="form-control" required>
+                  <option value="Favorable">Favorable</option>
+                  <option value="Guarded">Guarded</option>
+                  <option value="Poor">Poor</option>
+                  <option value="Grave">Grave</option>
+                </select>
+              </div>
+
+              <!-- Laboratory Tests Drag-down / Dropdown -->
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Laboratory Performed (Select Test) *</label>
+                <div class="lab-dropdown-wrapper">
+                  <select id="formLabSelect" class="form-control">
+                    <option value="None">None / General Physical Exam Only</option>
+                    <option value="CBC Blood Chemistry">Complete Blood Count &amp; Blood Chemistry</option>
+                    <option value="Ear Cytology">Ear Cytology</option>
+                    <option value="Skin Scraping &amp; Cytology">Skin Scraping &amp; Cytology</option>
+                    <option value="Fecalysis">Fecalysis (Direct/Flotation)</option>
+                    <option value="Urinalysis">Urinalysis</option>
+                    <option value="X-Ray Radiography">X-Ray Radiography</option>
+                    <option value="Abdominal Ultrasound">Abdominal Ultrasound</option>
+                    <option value="Rapid Test Kit (Parvo / Distemper)">Rapid Test Kit (Parvo / Distemper)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Attending Veterinarian *</label>
+                <select id="formVet" class="form-control" required>
+                  <option value="Dr. Alexis Cruz, DVM">Dr. Alexis Cruz, DVM</option>
+                  <option value="Dr. Alexander Virtuz, DVM">Dr. Alexander Virtuz, DVM</option>
+                </select>
+              </div>
+
+              <!-- Consultation Status: Draft, Completed, Finalized -->
+              <div class="form-group">
+                <label>Consultation Status *</label>
+                <select id="formStatus" class="form-control" required>
+                  <option value="Draft">Draft (In Progress)</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Finalized">Finalized (Approved)</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Treatment Protocol &amp; Prescriptions *</label>
+                <textarea id="formTreatment" required class="form-control" rows="3" placeholder="Enter treatment protocol, prescribed dosages, medication schedule, and follow-up advice..."></textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn-clear-filter" id="cancelAddEditBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Consultation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/consultations.js"></script>
+</body>
+</html>

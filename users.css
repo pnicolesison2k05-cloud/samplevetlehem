@@ -1,0 +1,99 @@
+.users-content {
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar-initials {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  display: grid;
+  place-items: center;
+}
+
+.bg-darkblue { background-color: #08244d; }
+.bg-blue     { background-color: #2563eb; }
+.bg-green    { background-color: #16a34a; }
+.bg-orange   { background-color: #ea580c; }
+.bg-pink     { background-color: #db2777; }
+
+.user-name {
+  font-size: 13px;
+  color: #08244d;
+}
+
+/* ================= 5 SYSTEM ROLE BADGES ================= */
+.role-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.badge-superadmin {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-admin {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.badge-vet {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.badge-tech {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.badge-rec {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+
+/* ================= ACCOUNT STATUS BADGES ================= */
+.usr-st-active   { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
+
+.usr-st-inactive { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+
+.usr-st-locked   { background: var(--bad-bg); color: var(--bad); border: 1px solid #fecaca; font-weight: 800; }
+
+/* Inactive Row Styling */
+tr.row-inactive {
+  background-color: #f8fafc;
+  opacity: 0.75;
+}
+
+tr.row-inactive .user-name {
+  color: #64748b;
+}
+
+/* Action buttons (View / Edit / Archive / Restore) are styled by the shared system in css/ui.css */
+
+/* User Dossier Layout */
+.item-dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .item-dossier-grid { grid-template-columns: 1fr; }
+}

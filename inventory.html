@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Inventory Control</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Stock &amp; Inventory Management</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="inventory-content">
+
+        <!-- Live summary boxes -->
+        <section class="stats-row">
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div class="stat-details"><h4>Active Products</h4><span class="stat-value" id="kpiProducts">0</span><span class="stat-note">In Product Management</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="stat-details"><h4>Low Stock</h4><span class="stat-value" id="kpiLow">0</span><span class="stat-note">At or below reorder level</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+            <div class="stat-details"><h4>Out of Stock</h4><span class="stat-value" id="kpiOut">0</span><span class="stat-note">Needs to be reordered</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hourglass-end"></i></div>
+            <div class="stat-details"><h4>Expired Batches</h4><span class="stat-value" id="kpiExpired">0</span><span class="stat-note" id="kpiExpiring">0 expiring within 30 days</span></div></div>
+        </section>
+
+        <!-- Tabs: Stock Management / Product Management / Expired Items -->
+        <div class="inv-tabs" role="tablist">
+          <button type="button" class="inv-tab active" data-pane="paneStock"><i class="fa-solid fa-warehouse"></i> Stock Management <small>First In, First Out</small></button>
+          <button type="button" class="inv-tab" data-pane="paneProducts"><i class="fa-solid fa-tags"></i> Product Management</button>
+          <button type="button" class="inv-tab" data-pane="paneExpired"><i class="fa-solid fa-hourglass-end"></i> Expired Items <span class="tab-count" id="tabExpiredCount">0</span></button>
+        </div>
+
+        <!-- ============ PANE 1: STOCK MANAGEMENT (batches, FIFO) ============ -->
+        <div class="inv-pane active" id="paneStock">
+          <div class="filter-controls-card">
+            <div class="search-and-filters">
+              <div class="records-search-bar"><i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="stockSearch" placeholder="Search product, lot number or supplier..." /></div>
+              <div class="custom-select-wrapper"><select id="stockCategory"></select><i class="fa-solid fa-chevron-down select-arrow"></i></div>
+              <div class="custom-select-wrapper"><select id="stockState">
+                <option value="ALL">All Active Batches</option>
+                <option value="LOW">Low Stock</option>
+                <option value="SOON">Expiring Soon (30 days)</option>
+                <option value="EMPTY">Empty Batches</option>
+                <option value="ARCHIVED">Archived Batches</option>
+              </select><i class="fa-solid fa-chevron-down select-arrow"></i></div>
+              <button type="button" class="btn-clear-filter" id="stockClear"><i class="fa-solid fa-rotate-left"></i><span>Clear</span></button>
+            </div>
+            <div class="button-pair">
+              <button type="button" class="btn-clear-filter act-stock" id="openStockOutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Stock Out</span></button>
+              <button type="button" class="btn-primary-action act-stock" id="openStockInBtn"><i class="fa-solid fa-arrow-right-to-bracket"></i><span>Stock In</span></button>
+            </div>
+          </div>
+
+          <div class="content-card records-table-card">
+            <div class="records-header-bar">
+              <div style="display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-layer-group records-folder-icon"></i>
+                <h3>Stock Batches in First-In, First-Out Order (<span id="stockCounter">0</span>)</h3></div>
+              <span class="fifo-note"><i class="fa-solid fa-circle-info"></i> Oldest received stock is used first</span>
+            </div>
+            <div class="table-container">
+              <table class="clinic-table">
+                <thead><tr>
+                  <th class="th-seq">No.</th><th>Product</th><th>Lot / Purchase Order</th><th>Date Received</th>
+                  <th>Expiry Date</th><th>Quantity</th><th>Use Order</th><th>Status</th><th class="th-actions">Actions</th>
+                </tr></thead>
+                <tbody id="stockTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ PANE 2: PRODUCT MANAGEMENT (catalogue) ============ -->
+        <div class="inv-pane" id="paneProducts">
+          <div class="filter-controls-card">
+            <div class="search-and-filters">
+              <div class="records-search-bar"><i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="productSearch" placeholder="Search product name, code or supplier..." /></div>
+              <div class="custom-select-wrapper"><select id="productCategory"></select><i class="fa-solid fa-chevron-down select-arrow"></i></div>
+              <div class="custom-select-wrapper"><select id="productStatus">
+                <option value="ACTIVE">Active Products</option>
+                <option value="ARCHIVED">Archived Products</option>
+                <option value="ALL">All Products</option>
+              </select><i class="fa-solid fa-chevron-down select-arrow"></i></div>
+              <button type="button" class="btn-clear-filter" id="productClear"><i class="fa-solid fa-rotate-left"></i><span>Clear</span></button>
+            </div>
+            <button type="button" class="btn-primary-action act-products" id="openProductBtn"><i class="fa-solid fa-plus-circle"></i><span>Add New Product</span></button>
+          </div>
+
+          <div class="content-card records-table-card">
+            <div class="records-header-bar">
+              <div style="display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-tags records-folder-icon"></i>
+                <h3>Product Catalogue (<span id="productCounter">0</span>)</h3></div>
+            </div>
+            <div class="table-container">
+              <table class="clinic-table">
+                <thead><tr>
+                  <th class="th-seq">No.</th><th>Item Code</th><th>Product Name</th><th>Category</th><th>Form &amp; Strength</th>
+                  <th>Total Stock</th><th>Reorder Level</th><th>Supplier</th><th>Status</th><th class="th-actions">Actions</th>
+                </tr></thead>
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ PANE 3: EXPIRED ITEMS (separate table) ============ -->
+        <div class="inv-pane" id="paneExpired">
+          <div class="expired-banner"><i class="fa-solid fa-ban"></i>
+            <div><strong>Expired items are blocked from use.</strong><br>They are never taken by Stock Out, Pharmacy or Vaccination. Dispose of them safely and record it here.</div></div>
+          <div class="content-card records-table-card">
+            <div class="records-header-bar">
+              <div style="display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-hourglass-end records-folder-icon"></i>
+                <h3>Expired Batches (<span id="expiredCounter">0</span>)</h3></div>
+            </div>
+            <div class="table-container">
+              <table class="clinic-table">
+                <thead><tr>
+                  <th class="th-seq">No.</th><th>Product</th><th>Lot / Purchase Order</th><th>Date Received</th>
+                  <th>Expiry Date</th><th>Days Expired</th><th>Quantity Left</th><th>Status</th><th class="th-actions">Actions</th>
+                </tr></thead>
+                <tbody id="expiredTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT PRODUCT ================= -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-window" style="max-width: 640px;">
+      <div class="modal-header"><h2 id="productModalTitle"><i class="fa-solid fa-tags"></i> Add New Product</h2>
+        <button type="button" class="close-modal-btn" data-close="productModal">&times;</button></div>
+      <form id="productForm" style="padding: 18px 24px;">
+        <input type="hidden" id="pId" />
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;"><label>Product Name *</label>
+            <input type="text" id="pName" class="form-control" required placeholder="e.g. Amoxicillin" /></div>
+          <div class="form-group"><label>Category *</label><select id="pCategory" class="form-control" required></select></div>
+          <div class="form-group"><label>Form *</label><select id="pForm" class="form-control" required></select></div>
+          <div class="form-group"><label>Strength / Size *</label><select id="pStrength" class="form-control" required></select></div>
+          <div class="form-group" id="pStrengthOtherBox" style="display:none;"><label>Other Strength / Size *</label>
+            <input type="text" id="pStrengthOther" class="form-control" placeholder="e.g. 750 mg" /></div>
+          <div class="form-group"><label>Unit of Measure *</label><select id="pUnit" class="form-control" required></select></div>
+          <div class="form-group"><label>Reorder Level *</label>
+            <input type="number" id="pReorder" class="form-control" min="0" value="10" required /></div>
+          <div class="form-group" style="grid-column: span 2;"><label>Supplier</label>
+            <input type="text" id="pSupplier" class="form-control" placeholder="Supplier name" /></div>
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-clear-filter" data-close="productModal">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> <span id="productSubmit">Save Product</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: STOCK IN ================= -->
+  <div class="modal-overlay" id="stockInModal">
+    <div class="modal-window" style="max-width: 620px;">
+      <div class="modal-header"><h2><i class="fa-solid fa-arrow-right-to-bracket"></i> Stock In (Receive Delivery)</h2>
+        <button type="button" class="close-modal-btn" data-close="stockInModal">&times;</button></div>
+      <form id="stockInForm" style="padding: 18px 24px;">
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;"><label>Product *</label><select id="siProduct" class="form-control" required></select></div>
+          <div class="form-group"><label>Lot / Batch Number *</label><input type="text" id="siLot" class="form-control" required placeholder="e.g. AMX-2026-12" /></div>
+          <div class="form-group"><label>Quantity Received *</label><input type="number" id="siQty" class="form-control" min="1" required /></div>
+          <div class="form-group"><label>Date Received *</label><input type="date" id="siReceived" class="form-control" required /></div>
+          <div class="form-group"><label>Expiry Date *</label><input type="date" id="siExpiry" class="form-control" required /></div>
+          <div class="form-group"><label>Purchase Order / Invoice</label><input type="text" id="siPo" class="form-control" placeholder="PO-2026-0000" /></div>
+          <div class="form-group"><label>Unit Cost (PHP)</label><input type="number" id="siPrice" class="form-control" min="0" step="0.01" /></div>
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-clear-filter" data-close="stockInModal">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Delivery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: STOCK OUT (FIFO) ================= -->
+  <div class="modal-overlay" id="stockOutModal">
+    <div class="modal-window" style="max-width: 600px;">
+      <div class="modal-header"><h2><i class="fa-solid fa-arrow-right-from-bracket"></i> Stock Out (First In, First Out)</h2>
+        <button type="button" class="close-modal-btn" data-close="stockOutModal">&times;</button></div>
+      <form id="stockOutForm" style="padding: 18px 24px;">
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;"><label>Product *</label><select id="soProduct" class="form-control" required></select></div>
+          <div class="form-group"><label>Quantity to Use *</label><input type="number" id="soQty" class="form-control" min="1" required /></div>
+          <div class="form-group"><label>Reason *</label><select id="soReason" class="form-control" required>
+            <option>Dispensed to patient</option><option>Used in a procedure</option><option>Used in laboratory</option>
+            <option>Damaged / spilled</option><option>Other</option></select></div>
+        </div>
+        <div class="fifo-preview" id="soPreview">Choose a product and quantity to see which batches will be used.</div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-clear-filter" data-close="stockOutModal">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Confirm Stock Out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EDIT BATCH ================= -->
+  <div class="modal-overlay" id="batchModal">
+    <div class="modal-window" style="max-width: 560px;">
+      <div class="modal-header"><h2><i class="fa-solid fa-pen-to-square"></i> Edit Stock Batch</h2>
+        <button type="button" class="close-modal-btn" data-close="batchModal">&times;</button></div>
+      <form id="batchForm" style="padding: 18px 24px;">
+        <input type="hidden" id="bId" />
+        <p class="sub-text" id="bTitle" style="margin-bottom:10px;"></p>
+        <div class="modal-form-grid">
+          <div class="form-group"><label>Lot / Batch Number *</label><input type="text" id="bLot" class="form-control" required /></div>
+          <div class="form-group"><label>Quantity On Hand *</label><input type="number" id="bQty" class="form-control" min="0" required /></div>
+          <div class="form-group"><label>Expiry Date *</label><input type="date" id="bExpiry" class="form-control" required /></div>
+          <div class="form-group"><label>Reason for Change *</label><select id="bReason" class="form-control" required>
+            <option>Physical count correction</option><option>Typing mistake</option><option>Supplier correction</option><option>Other</option></select></div>
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-clear-filter" data-close="batchModal">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Update Batch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: VIEW DETAILS / LEDGER ================= -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-window" style="max-width: 720px;">
+      <div class="modal-header"><h2 id="viewTitle"><i class="fa-solid fa-eye"></i> Details</h2>
+        <button type="button" class="close-modal-btn" data-close="viewModal">&times;</button></div>
+      <div style="padding: 16px 24px 20px;">
+        <div class="overview-card" id="viewInfo"></div>
+        <h4 class="form-section-title"><i class="fa-solid fa-clock-rotate-left"></i> Stock Movement History</h4>
+        <div class="table-container"><table class="clinic-table">
+          <thead><tr><th>Date &amp; Time</th><th>Type</th><th>Change</th><th>Reason</th><th>Staff</th></tr></thead>
+          <tbody id="viewLedger" data-no-paginate></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

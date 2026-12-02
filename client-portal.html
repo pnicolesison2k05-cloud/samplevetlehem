@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Pet Owner Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/client-portal.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= CLIENT SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-box">
+          <div class="brand-icon-badge"><i class="fa-solid fa-paw"></i></div>
+          <div class="brand-text">
+            <h3>BETHLEHEM</h3>
+            <span>Client Pet Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group open">
+          <div class="nav-group-header">
+            <div class="group-title"><i class="fa-solid fa-shield-cat"></i><span>My Pet Space</span></div>
+          </div>
+          <div class="nav-sub-menu" style="display: flex;">
+            <a href="#sectionPets" class="nav-sub-item"><span class="bullet">&gt;</span><span>My Pets</span></a>
+            <a href="#sectionPromos" class="nav-sub-item"><span class="bullet">&gt;</span><span>Promotions</span></a>
+            <a href="#sectionAppts" class="nav-sub-item"><span class="bullet">&gt;</span><span>My Appointments</span></a>
+            <a href="#sectionRegister" class="nav-sub-item"><span class="bullet">&gt;</span><span>Register a Pet</span></a>
+            <a href="#sectionClinic" class="nav-sub-item"><span class="bullet">&gt;</span><span>Clinic Info</span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-logout-btn" id="logoutBtn" title="Log Out">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= CLIENT WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Pet Owner Portal</h1>
+          <p id="current-date-text">Monday, September 13, 2026</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="clientTopbarDisplay">Pet Owner</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="client-content">
+
+        <!-- ============ WELCOME BANNER WITH LIVELY PETS ============ -->
+        <section class="client-welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, <span id="clientFirstName">friend</span>! <i class="fa-solid fa-heart"></i></h2>
+            <p>Manage your pets, see your appointments and grab this month’s pet promos.</p>
+            <div class="welcome-chips">
+              <span class="clinic-badge-pill"><i class="fa-solid fa-hospital"></i> Bethlehem Animal Clinic</span>
+              <span class="clinic-badge-pill" id="nextApptChip"><i class="fa-regular fa-calendar-check"></i> No upcoming visit</span>
+            </div>
+          </div>
+          <div class="welcome-pets">
+            <div class="pet-bubble">Woof! 🐾</div>
+            <svg class="pet-svg dog-svg" viewBox="0 0 160 150" aria-hidden="true">
+  <g class="dog-tail"><path d="M118 92 C140 70 150 80 146 62" stroke="#c98a3c" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+  <ellipse cx="82" cy="104" rx="42" ry="30" fill="#e0a550"/>
+  <rect x="52" y="116" width="12" height="26" rx="6" fill="#c98a3c"/><rect x="96" y="116" width="12" height="26" rx="6" fill="#c98a3c"/>
+  <g class="dog-head">
+    <ellipse cx="62" cy="52" rx="14" ry="26" fill="#a86b25" transform="rotate(14 62 52)"/>
+    <ellipse cx="106" cy="52" rx="14" ry="26" fill="#a86b25" transform="rotate(-14 106 52)"/>
+    <circle cx="84" cy="56" r="30" fill="#f1bd6a"/>
+    <ellipse cx="84" cy="70" rx="17" ry="13" fill="#fff4de"/>
+    <ellipse cx="84" cy="64" rx="6" ry="4.5" fill="#2b1b0e"/>
+    <g class="blink"><circle cx="72" cy="50" r="4" fill="#2b1b0e"/><circle cx="96" cy="50" r="4" fill="#2b1b0e"/></g>
+    <path class="dog-tongue" d="M80 76 q4 12 8 0z" fill="#ef6f8a"/>
+  </g>
+</svg>
+            <svg class="pet-svg cat-svg" viewBox="0 0 160 150" aria-hidden="true">
+  <path d="M112 118 C146 116 150 84 134 80" stroke="#8d99ae" stroke-width="10" fill="none" stroke-linecap="round" class="cat-tail"/>
+  <ellipse cx="80" cy="108" rx="40" ry="32" fill="#aeb8c9"/>
+  <rect x="58" y="124" width="12" height="20" rx="6" fill="#8d99ae"/><rect x="92" y="124" width="12" height="20" rx="6" fill="#8d99ae"/>
+  <g class="cat-wave"><rect x="26" y="70" width="12" height="36" rx="6" fill="#8d99ae"/><circle cx="32" cy="68" r="9" fill="#aeb8c9"/></g>
+  <polygon points="52,38 58,10 76,32" fill="#aeb8c9"/><polygon points="108,38 102,10 84,32" fill="#aeb8c9"/>
+  <polygon points="57,32 59,19 68,30" fill="#f4b6c2"/><polygon points="103,32 101,19 92,30" fill="#f4b6c2"/>
+  <circle cx="80" cy="56" r="30" fill="#c5cedd"/>
+  <g class="blink"><ellipse cx="68" cy="52" rx="4" ry="5" fill="#2b2f3a"/><ellipse cx="92" cy="52" rx="4" ry="5" fill="#2b2f3a"/></g>
+  <polygon points="76,62 84,62 80,68" fill="#f08fa3"/>
+  <path d="M80 68 q-5 7 -10 3 M80 68 q5 7 10 3" stroke="#2b2f3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M52 62 h-18 M52 68 l-16 5 M108 62 h18 M108 68 l16 5" stroke="#2b2f3a" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
+            <div class="pet-bubble cat-bubble">Meow! 💙</div>
+          </div>
+          <div class="walking-strip" aria-hidden="true"><span class="walker w1">🐕</span><span class="walker w2">🐈</span><span class="walker w3">🐾</span><span class="walker w4">🐩</span></div>
+        </section>
+
+        <!-- ============ PROMOTIONS ============ -->
+        <section id="sectionPromos" class="client-block">
+          <div class="client-block-head"><h3><i class="fa-solid fa-gift"></i> This Month’s Pet Promos</h3><span class="sub-text" id="promoValid"></span></div>
+          <div class="promo-grid">
+            <article class="promo-card"><div class="promo-emoji">💉</div><h4>Vaccine Package</h4><p>Complete core vaccines for puppies and kittens with a <strong>free wellness check</strong>.</p><span class="promo-tag">Save up to 20%</span></article>
+            <article class="promo-card"><div class="promo-emoji">🛁</div><h4>Bath &amp; Groom Day</h4><p>Fresh, fluffy and smelling great. <strong>15% off</strong> every Saturday.</p><span class="promo-tag">Every Saturday</span></article>
+            <article class="promo-card"><div class="promo-emoji">🦷</div><h4>Dental Care Month</h4><p>Free dental check with any teeth cleaning booking.</p><span class="promo-tag">Free dental check</span></article>
+            <article class="promo-card"><div class="promo-emoji">🐶</div><h4>Refer a Furry Friend</h4><p>Bring a friend’s pet and both of you get a <strong>free nail trim</strong>.</p><span class="promo-tag">Buy 1 Take 1 trim</span></article>
+          </div>
+        </section>
+
+        <!-- ============ MY PETS ============ -->
+        <section id="sectionPets" class="client-block">
+          <div class="client-block-head"><h3><i class="fa-solid fa-paw"></i> My Pets</h3>
+            <button type="button" class="btn-primary-action" id="openApptRequestBtn"><i class="fa-regular fa-calendar-plus"></i><span>Request an Appointment</span></button></div>
+          <div class="my-pets-grid" id="petsListContainer"></div>
+        </section>
+
+        <div class="client-two-col">
+          <!-- ============ MY APPOINTMENTS ============ -->
+          <section id="sectionAppts" class="client-block">
+            <div class="client-block-head"><h3><i class="fa-regular fa-calendar-check"></i> My Appointments</h3></div>
+            <div class="table-container"><table class="clinic-table">
+              <thead><tr><th>Date &amp; Time</th><th>Pet</th><th>Reason</th><th>Veterinarian</th><th>Status</th></tr></thead>
+              <tbody id="myApptBody" data-page-size="5"></tbody></table></div>
+          </section>
+
+          <!-- ============ CLINIC INFO ============ -->
+          <section id="sectionClinic" class="client-block clinic-info-card">
+            <div class="client-block-head"><h3><i class="fa-solid fa-location-dot"></i> Clinic Info</h3></div>
+            <div class="info-list">
+              <div><i class="fa-solid fa-location-dot"></i> 025 Carlo St. Tatala, Binangonan, Rizal</div>
+              <div><i class="fa-solid fa-phone"></i> (02) 8654-2005 / 0923-899-6752</div>
+              <div><i class="fa-regular fa-clock"></i> Open Monday to Saturday</div>
+            </div>
+            <h4 class="vet-title"><i class="fa-solid fa-user-doctor"></i> Our Veterinarians Today</h4>
+            <div id="clientVets" class="client-vets"></div>
+          </section>
+        </div>
+
+        <!-- ============ REGISTER A PET ============ -->
+        <section id="sectionRegister" class="client-block">
+          <div class="client-block-head"><h3><i class="fa-solid fa-circle-plus"></i> Register a New Pet</h3><span class="sub-text">Our staff will see your new pet right away.</span></div>
+          <form id="clientPetForm" class="portal-form-grid">
+            <div class="form-group"><label>Owner Full Name</label><input type="text" id="ownerFullName" readonly class="form-control autofilled" /></div>
+            <div class="form-group"><label>Contact Phone Number *</label><input type="text" id="ownerPhone" required class="form-control" /></div>
+            <div class="form-group"><label>Pet Name *</label><input type="text" id="petName" placeholder="e.g. Bella" required class="form-control" /></div>
+            <div class="form-group"><label>Species *</label>
+              <select id="petSpecies" class="form-control" required><option value="DOG">Dog</option><option value="CAT">Cat</option><option value="REPTILE">Reptile</option></select></div>
+            <div class="form-group"><label>Breed *</label><input type="text" id="petBreed" list="clientBreeds" required class="form-control" placeholder="Choose or type a breed" /><datalist id="clientBreeds"></datalist></div>
+            <div class="form-group"><label>Sex *</label><select id="petSex" class="form-control" required><option value="Male">Male</option><option value="Female">Female</option></select></div>
+            <div class="form-group"><label>Date of Birth</label><input type="date" id="petDob" class="form-control" /></div>
+            <div class="form-group"><label>Age (automatic)</label><input type="text" id="petAge" readonly class="form-control autofilled" placeholder="Calculated from the date of birth" /></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Pet Photo (optional)</label>
+              <div class="photo-upload-row" style="margin:0;"><div class="photo-upload-preview" id="petPhotoPreview"><i class="fa-solid fa-paw"></i></div>
+                <label class="btn-clear-filter photo-pick-btn"><i class="fa-solid fa-camera"></i> Choose Photo<input type="file" id="petPhotoInput" accept="image/*" hidden /></label></div></div>
+            <div style="grid-column: span 2; display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn-primary-action"><i class="fa-solid fa-paper-plane"></i><span>Submit Pet Profile</span></button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL: REQUEST AN APPOINTMENT ================= -->
+  <div class="modal-overlay" id="apptRequestModal">
+    <div class="modal-window" style="max-width: 560px;">
+      <div class="modal-header"><h2><i class="fa-regular fa-calendar-plus"></i> Request an Appointment</h2>
+        <button type="button" class="close-modal-btn" id="closeApptRequest">&times;</button></div>
+      <form id="apptRequestForm" style="padding: 18px 24px;">
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;"><label>Which pet? *</label><select id="reqPet" class="form-control" required></select></div>
+          <div class="form-group"><label>Preferred Date *</label><input type="date" id="reqDate" class="form-control" required /></div>
+          <div class="form-group"><label>Preferred Time *</label><select id="reqTime" class="form-control" required>
+            <option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option></select></div>
+          <div class="form-group"><label>Reason *</label><select id="reqReason" class="form-control" required>
+            <option>General check-up</option><option>Vaccination</option><option>Deworming</option><option>Dental cleaning</option><option>Skin or ear problem</option><option>Other concern</option></select></div>
+          <div class="form-group"><label>Veterinarian *</label><select id="reqVet" class="form-control" required></select></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn-clear-filter" id="cancelApptRequest">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/client-portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Clinic’s Overview Dashboard</h1>
+          <p id="current-date-text">Loading current date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <!-- ================= 1. QUICK ACTIONS: the last 5 sidebar pages the user opened ================= -->
+        <section class="quick-modules-card" id="quickActionsCard">
+          <div class="quick-modules-header">
+            <div class="quick-modules-title">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Quick Actions</span>
+            </div>
+            <span class="sub-text">Your 5 most recently opened pages</span>
+          </div>
+          <div class="quick-modules-grid" id="quickModulesGrid">
+            <!-- Filled by dashboard.js from the pages this user opened last -->
+          </div>
+        </section>
+
+        <!-- ================= 2. SUMMARY BOXES (4, all clickable) ================= -->
+        <section class="stats-row">
+          <a href="appointments.html" class="stat-card clickable-stat-card" data-perm="appointments" title="Open Appointments">
+            <div class="stat-icon"><i class="fa-regular fa-calendar-days"></i></div>
+            <div class="stat-details">
+              <h4>Today’s Appointments</h4>
+              <span class="stat-value" id="statAppointments">0</span>
+              <span class="stat-note" id="statAppointmentsNote">Scheduled for today</span>
+            </div>
+            <i class="fa-solid fa-arrow-right card-arrow-hint"></i>
+          </a>
+
+          <a href="records.html" class="stat-card clickable-stat-card" data-perm="patient-records" title="Open Patient Records">
+            <div class="stat-icon"><i class="fa-solid fa-paw"></i></div>
+            <div class="stat-details">
+              <h4>Registered Patients</h4>
+              <span class="stat-value" id="statPatients">0</span>
+              <span class="stat-note">Active patients</span>
+            </div>
+            <i class="fa-solid fa-arrow-right card-arrow-hint"></i>
+          </a>
+
+          <a href="history.html" class="stat-card clickable-stat-card" data-perm="history" title="Open Medical History">
+            <div class="stat-icon"><i class="fa-solid fa-syringe"></i></div>
+            <div class="stat-details">
+              <h4>Pending Vaccines</h4>
+              <span class="stat-value" id="statVaccines">0</span>
+              <span class="stat-note">Due soon or overdue</span>
+            </div>
+            <i class="fa-solid fa-arrow-right card-arrow-hint"></i>
+          </a>
+
+          <a href="confined.html" class="stat-card clickable-stat-card" data-perm="confined" title="Open Confined Patients">
+            <div class="stat-icon"><i class="fa-solid fa-bed-pulse"></i></div>
+            <div class="stat-details">
+              <h4>Confined Patients</h4>
+              <span class="stat-value" id="statConfined">0</span>
+              <span class="stat-note" id="statConfinedNote">Currently in the ward</span>
+            </div>
+            <i class="fa-solid fa-arrow-right card-arrow-hint"></i>
+          </a>
+        </section>
+
+        <!-- ================= 3. TWO-COLUMN LAYOUT ================= -->
+        <div class="dashboard-layout">
+
+          <div class="dashboard-main-col">
+            <!-- Today's appointments -->
+            <section class="content-card" id="todayApptCard" data-perm="appointments">
+              <div class="card-header-bar">
+                <h3>Today’s Patient Appointments</h3>
+                <span class="subtitle-date" id="todaySubtitleDate">Loading date...</span>
+              </div>
+              <div class="table-container">
+                <table class="clinic-table">
+                  <thead>
+                    <tr>
+                      <th>Patient Name</th>
+                      <th>Species / Breed</th>
+                      <th>Owner</th>
+                      <th>Time Slot</th>
+                      <th>Reason</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="todayApptBody" data-no-paginate></tbody>
+                </table>
+              </div>
+              <div class="card-footer-link" id="todayApptMore"></div>
+            </section>
+
+            <!-- Ward in-patients: the most recent admissions -->
+            <section class="content-card in-patients-card" id="wardCard" data-perm="confined">
+              <div class="card-header-bar">
+                <h3>Ward In-Patients <span class="sub-text">(most recent first)</span></h3>
+                <a href="confined.html" class="view-all-logs-link">Open Ward &rarr;</a>
+              </div>
+              <div id="wardList"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-side-col">
+            <!-- Veterinarian availability -->
+            <section class="content-card" id="vetCard">
+              <div class="card-header-bar">
+                <h3>Veterinarian Availability</h3>
+                <span class="subtitle-date" id="vetNow"></span>
+              </div>
+              <div id="vetList" class="vet-list"></div>
+            </section>
+
+            <!-- Recent activity from the audit trail -->
+            <section class="content-card recent-activity-card" id="activityCard" data-perm="logs">
+              <div class="card-header-bar">
+                <h3>Recent Activity</h3>
+                <a href="logs.html" class="view-all-logs-link">Audit Trail &rarr;</a>
+              </div>
+              <div class="activity-stream-list" id="activityList"></div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

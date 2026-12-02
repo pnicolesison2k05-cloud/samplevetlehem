@@ -1,0 +1,81 @@
+.pharmacy-content {
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Printable Medication Label Preview */
+.rx-printable-card {
+  border: 2px dashed #08244d;
+  border-radius: 10px;
+  padding: 16px 20px;
+  background-color: #f8fafc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.rx-card-header {
+  text-align: center;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.rx-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #08244d;
+  letter-spacing: 0.5px;
+}
+
+.rx-brand-sub {
+  font-size: 10.5px;
+  color: #64748b;
+}
+
+.rx-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+  color: #1e293b;
+}
+
+.rx-divider {
+  border-top: 1px solid #cbd5e1;
+  margin: 10px 0;
+}
+
+.rx-medication-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0284c7;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.rx-instructions {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #08244d;
+  text-align: center;
+  line-height: 1.4;
+  padding: 4px;
+  background-color: #e0f2fe;
+  border-radius: 6px;
+}
+
+.rx-footer-note {
+  font-size: 10.5px;
+  color: #475569;
+}
+
+.rx-warning {
+  margin-top: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #b91c1c;
+  text-align: center;
+}
+/* v5 pharmacy */
+.pharmacy-content { padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; }

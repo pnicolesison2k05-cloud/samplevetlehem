@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - Backup &amp; Restore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/backup.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Database Backup &amp; Disaster Recovery</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="backup-content">
+
+        <!-- Top Automation & Safety Banner -->
+        <div class="backup-info-banner">
+          <div class="banner-left-info">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <div>
+              <strong>AUTOMATIC DAILY CLOUD BACKUP ACTIVE</strong>
+              <p>Daily automated snapshots run every night at <strong>03:00 AM</strong>. All patient histories, prescriptions, and warehouse records are encrypted and protected.</p>
+            </div>
+          </div>
+          <div class="safety-indicator-pill">
+            <span class="pulse-dot"></span> Pre-Restore Auto-Protection Armed
+          </div>
+        </div>
+
+        <!-- KPI Metric Cards -->
+        <div class="stats-row">
+          <div class="stat-card border-blue">
+            <div class="stat-icon icon-blue"><i class="fa-solid fa-database"></i></div>
+            <div class="stat-details"><h4>TOTAL ARCHIVED SNAPSHOTS</h4><span class="stat-value" id="kpiTotalBackups">4</span></div>
+          </div>
+          <div class="stat-card border-orange">
+            <div class="stat-icon icon-darkblue"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-details"><h4>LATEST BACKUP CREATED</h4><span class="stat-value" id="kpiLatestTime" style="font-size:16px;">Today 03:00 AM</span></div>
+          </div>
+          <div class="stat-card border-red">
+            <div class="stat-icon icon-pink"><i class="fa-solid fa-hard-drive"></i></div>
+            <div class="stat-details"><h4>STORAGE OCCUPIED</h4><span class="stat-value" id="kpiStorageUsed">18.4 MB</span></div>
+          </div>
+          <div class="stat-card border-darkred">
+            <div class="stat-icon icon-green"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="stat-details"><h4>INTEGRITY AUDIT</h4><span class="stat-value" style="color:#16a34a;">100% OK</span></div>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="backupSearchInput" placeholder="Search by Filename, Creator, Notes, or Date..." />
+            </div>
+
+            <!-- Type Filter -->
+            <div class="custom-select-wrapper">
+              <select id="backupTypeFilter">
+                <option value="ALL">All Snapshot Types</option>
+                <option value="AUTOMATED">Daily Automated Snapshots</option>
+                <option value="MANUAL">Manual Admin Backups</option>
+                <option value="SAFETY_PRE_RESTORE">Pre-Restore Safety Snapshots</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <button id="clearBackupFilterBtn" class="btn-clear-filter">
+              <i class="fa-solid fa-rotate-left"></i><span>Clear</span>
+            </button>
+          </div>
+
+          <div class="backup-action-buttons">
+            <button class="btn-clear-filter" id="btnUploadBackup">
+              <i class="fa-solid fa-upload"></i><span>Upload Backup File</span>
+            </button>
+            <input type="file" id="fileUploadInput" accept=".json,.sql" style="display: none;" />
+            <button class="btn-primary-action" id="openCreateBackupBtn">
+              <i class="fa-solid fa-plus-circle"></i><span>Create New Backup Now</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup History Table Card -->
+        <div class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-clock-rotate-left" style="color:#0284c7; font-size:16px;"></i>
+              <h3>Historical Database Backup Archives (<span id="backupCounter">4</span>)</h3>
+            </div>
+            <div class="status-legend-chips">
+              <span class="chip-badge bkg-chip-auto">DAILY AUTOMATED</span>
+              <span class="chip-badge bkg-chip-manual">MANUAL BACKUP</span>
+              <span class="chip-badge bkg-chip-safety">PRE-RESTORE SAFETY</span>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">NO.</th>
+                  <th>ARCHIVE FILENAME &amp; SCOPE</th>
+                  <th>BACKUP TYPE</th>
+                  <th>DATE &amp; TIME</th>
+                  <th>FILE SIZE</th>
+                  <th>USER / CREATOR</th>
+                  <th>STATUS</th>
+                  <th style="text-align: center;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="backupTableBody">
+                <!-- Injected dynamically with continuous numbering -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL 1: CREATE BACKUP NOW ================= -->
+  <div class="modal-overlay" id="createBackupModal">
+    <div class="modal-window" style="max-width: 540px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-database" style="color:#0284c7;"></i> Create Manual Database Backup</h2>
+        <button class="close-modal-btn" id="closeCreateModal">&times;</button>
+      </div>
+
+      <form id="createBackupForm" style="padding: 18px 24px;">
+        <div class="modal-form-grid">
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Backup Archive Label / Notes *</label>
+            <input type="text" id="newBackupLabel" required class="form-control" placeholder="e.g. End of Week Comprehensive Snapshot" />
+          </div>
+
+          <div class="form-group">
+            <label>Backup Scope</label>
+            <select id="newBackupScope" class="form-control">
+              <option value="FULL">Full Database (All Clinical &amp; Inventory Tables)</option>
+              <option value="PATIENTS_ONLY">Patient Records &amp; Medical Charts</option>
+              <option value="INVENTORY_ONLY">Inventory &amp; Pharmacy Stocks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Export Format</label>
+            <select id="newBackupFormat" class="form-control">
+              <option value="JSON">Encrypted JSON Snapshot (.json)</option>
+              <option value="SQL">Raw SQL Dump (.sql)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Authorized Staff User</label>
+            <input type="text" id="backupStaffDisplay" readonly class="form-control" style="background:#f1f5f9;" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-clear-filter" id="cancelCreateBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action" id="btnSubmitNewBackup">
+            <i class="fa-solid fa-download"></i> Generate &amp; Download Archive
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: CRITICAL RESTORE WARNING WITH AUTO-SAFETY SNAPSHOT ================= -->
+  <div class="modal-overlay" id="restoreWarningModal">
+    <div class="modal-window" style="max-width: 600px;">
+      <div class="modal-header" style="background:#fff1f2; border-bottom:1px solid #fca5a5;">
+        <h2 style="color:#991b1b;"><i class="fa-solid fa-triangle-exclamation"></i> Critical Database Restore Confirmation</h2>
+        <button class="close-modal-btn" id="closeRestoreModal">&times;</button>
+      </div>
+
+      <div style="padding: 22px;">
+        <!-- Restore Target Summary -->
+        <div class="restore-target-box">
+          <div>
+            <span class="sub-text bold" style="color:#64748b;">RESTORING TO ARCHIVE:</span>
+            <h4 id="restoreTargetFilename" style="color:#08244d; font-size:14px; margin-top:2px;">BAC_Auto_Backup_2026-10-15.json</h4>
+            <span id="restoreTargetMeta" class="sub-text">Captured on: 2026-10-15 03:00 AM • Size: 4.6 MB</span>
+          </div>
+          <span class="chip-badge bkg-chip-auto">ARCHIVE TARGET</span>
+        </div>
+
+        <!-- Warning Callout -->
+        <div class="restore-danger-callout">
+          <i class="fa-solid fa-radiation"></i>
+          <div>
+            <strong>ATTENTION: ACTIVE DATA WILL BE SYNCHRONIZED</strong>
+            <p>Restoring this backup will replace current patient records, inventory quantities, and appointments with the data stored in this snapshot file.</p>
+          </div>
+        </div>
+
+        <!-- Mandatory Pre-Restore Safety Snapshot Guarantee -->
+        <div class="pre-restore-guarantee-card">
+          <i class="fa-solid fa-shield-check"></i>
+          <div>
+            <strong>MANDATORY PRE-RESTORE SAFETY SHIELD:</strong>
+            <p>Before restoring, the system will <strong>automatically create a fresh safety backup of your current database</strong> right now. You can always roll back if needed.</p>
+          </div>
+        </div>
+
+        <!-- Safety Confirmation Checkbox -->
+        <div style="margin-top: 14px;">
+          <label style="display:flex; align-items:flex-start; gap:10px; font-size:12px; cursor:pointer; font-weight:600; color:#1e293b;">
+            <input type="checkbox" id="checkConfirmRestore" style="margin-top:3px; cursor:pointer;" />
+            <span>I understand the consequences and authorize the system to create a safety backup and proceed with restoring this archive.</span>
+          </label>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn-clear-filter" id="cancelRestoreBtn">Abort Action</button>
+          <button type="button" class="btn-primary-action" id="btnExecuteRestore" style="background:#dc2626;" disabled>
+            <i class="fa-solid fa-rotate-left"></i> Proceed with Safe Restore
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/backup.js"></script>
+</body>
+</html>

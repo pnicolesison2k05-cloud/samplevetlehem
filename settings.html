@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - System Settings</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>System Configuration &amp; Master Settings</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="settings-content">
+
+        <!-- Access Banner -->
+        <div class="settings-security-banner">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <strong>RESTRICTED ADMINISTRATIVE MODULE</strong>
+            <p>Changes made here directly alter clinic schedules, inventory thresholds, patient lifecycle rules, and database automation.</p>
+          </div>
+        </div>
+
+        <!-- Success Toast Notification -->
+        <div id="saveFeedbackToast" class="save-feedback-toast" style="display: none;">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="saveFeedbackMsg">Settings saved successfully!</span>
+        </div>
+
+        <!-- Settings Container Layout -->
+        <div class="settings-layout-wrapper">
+          
+          <!-- Left Navigation Settings Tabs -->
+          <div class="settings-nav-sidebar">
+            <button class="s-nav-btn active" data-target="sec-clinic"><i class="fa-solid fa-hospital"></i> 1. Clinic Information</button>
+            <button class="s-nav-btn" data-target="sec-schedule"><i class="fa-solid fa-business-time"></i> 2. Clinic Schedule</button>
+            <button class="s-nav-btn" data-target="sec-appointments"><i class="fa-regular fa-calendar-check"></i> 3. Appointment Rules</button>
+            <button class="s-nav-btn" data-target="sec-patient"><i class="fa-solid fa-paw"></i> 4. Patient Lifecycle</button>
+            <button class="s-nav-btn" data-target="sec-inventory"><i class="fa-solid fa-boxes-stacked"></i> 5. Inventory &amp; Par Levels</button>
+            <button class="s-nav-btn" data-target="sec-ward"><i class="fa-solid fa-bed-pulse"></i> 6. Ward &amp; Cages</button>
+            <button class="s-nav-btn" data-target="sec-backup"><i class="fa-solid fa-cloud-arrow-down"></i> 7. Backup Automation</button>
+          </div>
+
+          <!-- Right Content Form Area -->
+          <div class="settings-form-pane">
+
+            <!-- 1. CLINIC INFORMATION -->
+            <section id="sec-clinic" class="settings-section active">
+              <div class="section-title-bar">
+                <h3><i class="fa-solid fa-hospital"></i> Clinic Brand &amp; Contact Details</h3>
+                <p>Configure the formal establishment details printed on prescriptions, receipts, and clinical summaries.</p>
+              </div>
+
+              <form id="clinicInfoForm">
+                <div class="settings-grid-2">
+                  <div class="form-group">
+                    <label>Clinic Registered Name *</label>
+                    <input type="text" id="setClinicName" class="form-control" value="Bethlehem Animal Clinic" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Established Year / Tagline</label>
+                    <input type="text" id="setClinicTagline" class="form-control" value="ESTD DOGS &amp; CATS “2005”" />
+                  </div>
+                  <div class="form-group" style="grid-column: span 2;">
+                    <label>Official Street Address *</label>
+                    <input type="text" id="setClinicAddress" class="form-control" value="025 Carlo St. Tatala, Binangonan, Rizal" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Primary Landline Phone</label>
+                    <input type="text" id="setClinicPhone" class="form-control" value="(02) 8654-2005" />
+                  </div>
+                  <div class="form-group">
+                    <label>Official Mobile Hotline</label>
+                    <input type="text" id="setClinicMobile" class="form-control" value="0923-899-6752" />
+                  </div>
+                  <div class="form-group" style="grid-column: span 2;">
+                    <label>Official Clinic Email</label>
+                    <input type="email" id="setClinicEmail" class="form-control" value="info@bethlehemclinic.com" />
+                  </div>
+                </div>
+
+                <div class="settings-logo-preview-box">
+                  <div class="logo-preview-display">
+                    <i class="fa-solid fa-hospital house-icon"></i>
+                    <i class="fa-solid fa-dog dog-icon"></i>
+                    <i class="fa-solid fa-cat cat-icon"></i>
+                  </div>
+                  <div>
+                    <label style="font-size:12px; font-weight:700;">Establishment Logo Emblem</label>
+                    <p class="sub-text">Current SVG brand emblem active. To update branding image:</p>
+                    <input type="file" id="setLogoFile" class="form-control" style="margin-top:6px; font-size:11px;" accept="image/*" />
+                  </div>
+                </div>
+
+                <div class="settings-save-bar">
+                  <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Clinic Details</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 2. CLINIC SCHEDULE -->
+            <section id="sec-schedule" class="settings-section">
+              <div class="section-title-bar">
+                <h3><i class="fa-solid fa-business-time"></i> Operating Hours &amp; Working Days</h3>
+                <p>Specify the standard operating window for consultations, surgery, and outpatient visits.</p>
+              </div>
+
+              <form id="clinicScheduleForm">
+                <div class="settings-grid-2">
+                  <div class="form-group">
+                    <label>Daily Opening Hours *</label>
+                    <input type="time" id="setOpeningHours" class="form-control" value="08:00" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Daily Closing Hours *</label>
+                    <input type="time" id="setClosingHours" class="form-control" value="17:00" required />
+                  </div>
+                </div>
+
+                <div style="margin-top: 14px;">
+                  <label style="font-size:12.5px; font-weight:700; color:#08244d;">Available Clinic Days</label>
+                  <p class="sub-text" style="margin-bottom:10px;">Select which days the clinic accepts bookings and consultations:</p>
+                  
+                  <div class="days-checkbox-grid">
+                    <label class="day-checkbox-pill"><input type="checkbox" id="dayMon" checked /> <span>Monday</span></label>
+                    <label class="day-checkbox-pill"><input type="checkbox" id="dayTue" checked /> <span>Tuesday</span></label>
+                    <label class="day-checkbox-pill"><input type="checkbox" id="dayWed" checked /> <span>Wednesday</span></label>
+                    <label class="day-checkbox-pill"><input type="checkbox" id="dayThu" checked /> <span>Thursday</span></label>
+                    <label class="day-checkbox-pill"><input type="checkbox" id="dayFri" checked /> <span>Friday</span></label>
+                    <label class="day-checkbox-pill"><input type="checkbox" id="daySat" checked /> <span>Saturday</span></label>
+                    <label class="day-checkbox-pill"><input type="checkbox" id="daySun" /> <span>Sunday (Closed / Emergency Only)</span></label>
+                  </div>
+                </div>
+
+                <div class="settings-save-bar">
+                  <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Update Clinic Schedule</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 3. APPOINTMENT SETTINGS -->
+            <section id="sec-appointments" class="settings-section">
+              <div class="section-title-bar">
+                <h3><i class="fa-regular fa-calendar-check"></i> Appointment Slots &amp; Duration Rules</h3>
+                <p>Define timeslot resolution and booking parameters for scheduling consultations and vaccines.</p>
+              </div>
+
+              <form id="appointmentSettingsForm">
+                <div class="settings-grid-2">
+                  <div class="form-group">
+                    <label>Default Appointment Duration *</label>
+                    <select id="setApptDuration" class="form-control">
+                      <option value="15">15 Minutes (Express / Vaccine only)</option>
+                      <option value="30" selected>30 Minutes (Standard Consultation)</option>
+                      <option value="45">45 Minutes (Comprehensive Checkup)</option>
+                      <option value="60">60 Minutes (Surgical Pre-Op / Specialized)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Maximum Bookings Per Timeslot *</label>
+                    <input type="number" id="setMaxBookingsPerSlot" class="form-control" value="1" min="1" max="5" required />
+                    <span class="sub-text">Default is 1 to prevent double-booking collisions.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Lead Time for Future Bookings (Days in Advance)</label>
+                    <input type="number" id="setLeadTimeDays" class="form-control" value="60" min="7" />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Cancellation Buffer (Hours before appointment)</label>
+                    <input type="number" id="setCancelBufferHours" class="form-control" value="2" min="1" />
+                  </div>
+                </div>
+
+                <div class="settings-save-bar">
+                  <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Appointment Rules</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 4. PATIENT LIFECYCLE SETTINGS -->
+            <section id="sec-patient" class="settings-section">
+              <div class="section-title-bar">
+                <h3><i class="fa-solid fa-paw"></i> Patient Archival &amp; Retention Lifecycle</h3>
+                <p>Regulate when unreturned patients are tagged as inactive without permanently deleting their histories.</p>
+              </div>
+
+              <form id="patientLifecycleForm">
+                <div class="settings-grid-2">
+                  <div class="form-group">
+                    <label>Inactive Patient Threshold (Years without Visit) *</label>
+                    <select id="setInactiveYears" class="form-control">
+                      <option value="1">1 Year of Inactivity</option>
+                      <option value="2" selected>2 Years of Inactivity (Recommended)</option>
+                      <option value="3">3 Years of Inactivity</option>
+                      <option value="5">5 Years of Inactivity</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Auto-Archive Tagging</label>
+                    <select id="setAutoArchive" class="form-control">
+                      <option value="ENABLED" selected>Enabled (Mark status as Archived automatically)</option>
+                      <option value="DISABLED">Disabled (Manual confirmation required)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="policy-note-box">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div>
+                    <strong>Veterinary Medical Compliance Note:</strong>
+                    <p>In accordance with Philippine veterinary board standards, archived patients remain searchable and readable by the Super Admin to preserve complete rabies vaccination compliance and diagnostic histories.</p>
+                  </div>
+                </div>
+
+                <div class="settings-save-bar">
+                  <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Retention Policy</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 5. INVENTORY & STOCK SETTINGS -->
+            <section id="sec-inventory" class="settings-section">
+              <div class="section-title-bar">
+                <h3><i class="fa-solid fa-boxes-stacked"></i> Inventory Categories, Units, &amp; Par Levels</h3>
+                <p>Manage the classification taxonomies and default safety stock thresholds across warehouse items.</p>
+              </div>
+
+              <form id="inventorySettingsForm">
+                <div class="settings-grid-2">
+                  <div class="form-group">
+                    <label>Default Low-Stock Warning Level (Par Stock) *</label>
+                    <input type="number" id="setDefaultParLevel" class="form-control" value="10" min="1" required />
+                    <span class="sub-text">Items at or below this value will trigger "Low Stock" alerts.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Expiry Warning Threshold (Days in Advance)</label>
+                    <input type="number" id="setExpiryDaysWarning" class="form-control" value="30" min="7" />
+                    <span class="sub-text">Days before expiry to flag an item as "Expiring Soon".</span>
+                  </div>
+                </div>
+
+                <!-- Manage Category Tags -->
+                <div style="margin-top: 14px;">
+                  <label style="font-size:12.5px; font-weight:700; color:#08244d;">Registered Inventory Categories</label>
+                  <div class="tags-badge-container" id="categoryTagsContainer">
+                    <span class="tag-chip">Medicine <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Vaccine <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Medical Supply <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Laboratory Supply <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Other <i class="fa-solid fa-xmark remove-tag"></i></span>
+                  </div>
+                  <div class="add-tag-inline">
+                    <input type="text" id="newCategoryInput" class="form-control" placeholder="Add custom category..." />
+                    <button type="button" class="btn-clear-filter" id="btnAddCategory">+ Add</button>
+                  </div>
+                </div>
+
+                <!-- Manage Units of Measure -->
+                <div style="margin-top: 16px;">
+                  <label style="font-size:12.5px; font-weight:700; color:#08244d;">Standard Units of Measure (UOM)</label>
+                  <div class="tags-badge-container" id="uomTagsContainer">
+                    <span class="tag-chip">Tablets <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Capsules <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Vials <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Ampoules <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Bottles <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Boxes <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Pieces <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Packs <i class="fa-solid fa-xmark remove-tag"></i></span>
+                    <span class="tag-chip">Kits <i class="fa-solid fa-xmark remove-tag"></i></span>
+                  </div>
+                  <div class="add-tag-inline">
+                    <input type="text" id="newUomInput" class="form-control" placeholder="Add custom UOM (e.g. Sachet)..." />
+                    <button type="button" class="btn-clear-filter" id="btnAddUom">+ Add</button>
+                  </div>
+                </div>
+
+                <div class="settings-save-bar">
+                  <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Inventory Settings</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 6. WARD & CAGE SETTINGS -->
+            <section id="sec-ward" class="settings-section">
+              <div class="section-title-bar">
+                <h3><i class="fa-solid fa-bed-pulse"></i> Ward Capacity &amp; Cage Configurations</h3>
+                <p>Maintain ward cage labels, operational readiness, and maintenance statuses.</p>
+              </div>
+
+              <div class="table-container" style="margin-top: 10px;">
+                <table class="clinic-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 80px;">CAGE #</th>
+                      <th>CAGE NAME / DESIGNATION</th>
+                      <th>WARD TYPE</th>
+                      <th>OPERATIONAL AVAILABILITY</th>
+                      <th style="text-align: center;">ACTION</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wardSettingsTableBody">
+                    <!-- Populated dynamically via settings.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="settings-save-bar">
+                <button type="button" class="btn-primary-action" id="btnSaveWardSettings"><i class="fa-solid fa-check"></i> Save Ward Layout</button>
+              </div>
+            </section>
+
+            <!-- 7. BACKUP AUTOMATION SETTINGS -->
+            <section id="sec-backup" class="settings-section">
+              <div class="section-title-bar">
+                <h3><i class="fa-solid fa-cloud-arrow-down"></i> Automated Backup &amp; Database Archiving</h3>
+                <p>Configure automated snapshots to guard against data loss, power failure, or device damage.</p>
+              </div>
+
+              <form id="backupSettingsForm">
+                <div class="settings-grid-2">
+                  <div class="form-group">
+                    <label>Automatic Backup Frequency *</label>
+                    <select id="setBackupFrequency" class="form-control">
+                      <option value="DAILY" selected>Daily Snapshot (Recommended)</option>
+                      <option value="WEEKLY">Weekly Snapshot</option>
+                      <option value="MONTHLY">Monthly Snapshot</option>
+                      <option value="MANUAL_ONLY">Manual Backups Only</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Scheduled Execution Time *</label>
+                    <input type="time" id="setBackupTime" class="form-control" value="03:00" required />
+                    <span class="sub-text">Recommended during low-traffic off-hours.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Snapshot Retention Window</label>
+                    <select id="setBackupRetention" class="form-control">
+                      <option value="30">Retain Last 30 Snapshots</option>
+                      <option value="60" selected>Retain Last 60 Snapshots</option>
+                      <option value="90">Retain Last 90 Snapshots</option>
+                      <option value="ALL">Retain Indefinitely</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Storage Location Destination</label>
+                    <input type="text" id="setBackupDestination" class="form-control" value="Local Secure Disk + Encrypted Cloud Vault" readonly style="background:#f1f5f9;" />
+                  </div>
+                </div>
+
+                <div class="manual-backup-trigger-box">
+                  <div>
+                    <strong style="color:#08244d;">Trigger Manual Archive Now</strong>
+                    <p class="sub-text">Instantly compile all database tables into a verified JSON snapshot archive.</p>
+                  </div>
+                  <button type="button" class="btn-primary-action" id="btnTriggerManualBackup" style="background:#08244d;">
+                    <i class="fa-solid fa-download"></i> Backup Database Now
+                  </button>
+                </div>
+
+                <div class="settings-save-bar">
+                  <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Backup Automation</button>
+                </div>
+              </form>
+            </section>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

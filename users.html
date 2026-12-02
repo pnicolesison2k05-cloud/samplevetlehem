@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethlehem Animal Clinic - User Accounts</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/notify.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+  <link rel="stylesheet" href="css/users.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ================= FIXED SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" data-shared-nav></aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Staff &amp; User Accounts Management</h1>
+          <p id="current-date-text">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+          <div class="topbar-user-pill">
+            <i class="fa-regular fa-user"></i>
+            <span id="topbarUserDisplay">Alexander Virtuz — Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="users-content">
+        
+        <!-- Controls Bar -->
+        <div class="filter-controls-card">
+          <div class="search-and-filters">
+            <div class="records-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="userSearchInput" placeholder="Search by Username, Full Name, Email, or Emp ID..." />
+            </div>
+
+            <!-- Role Filter -->
+            <div class="custom-select-wrapper">
+              <select id="roleFilter">
+                <option value="ALL">All Roles</option>
+                <option value="Super Admin">Super Admin</option>
+                <option value="Clinic Admin">Clinic Admin</option>
+                <option value="Veterinarian">Veterinarian</option>
+                <option value="Technician">Technician</option>
+                <option value="Receptionist">Receptionist</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <!-- Account Status Filter (Active, Inactive, Locked, All) -->
+            <div class="custom-select-wrapper">
+              <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive / Archived</option>
+                <option value="Locked">Locked (Security Hold)</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <button id="clearUserFilterBtn" class="btn-clear-filter">
+              <i class="fa-solid fa-rotate-left"></i><span>Clear</span>
+            </button>
+          </div>
+
+          <button class="btn-primary-action" id="openAddUserBtn">
+            <i class="fa-solid fa-user-plus"></i><span>+ Add New Staff Account</span>
+          </button>
+        </div>
+
+        <!-- Users Table Card -->
+        <div class="content-card records-table-card">
+          <div class="records-header-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-users-gear" style="color: #3b71ca; font-size: 16px;"></i>
+              <h3>Staff Authentication Registry (<span id="userCounter">5</span>)</h3>
+            </div>
+            <div class="status-legend-chips">
+              <span class="chip-badge usr-st-active">ACTIVE</span>
+              <span class="chip-badge usr-st-inactive">INACTIVE / ARCHIVED</span>
+              <span class="chip-badge usr-st-locked">LOCKED</span>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th class="th-seq">NO.</th>
+                  <th>STAFF MEMBER &amp; USERNAME</th>
+                  <th>EMAIL ADDRESS</th>
+                  <th>SYSTEM ROLE</th>
+                  <th>LAST LOGIN TIME</th>
+                  <th>ACCOUNT STATUS</th>
+                  <th style="text-align: center;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody">
+                <!-- Injected dynamically via users.js with continuous numbering -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL 1: VIEW STAFF USER DOSSIER ================= -->
+  <div class="modal-overlay" id="viewUserModal">
+    <div class="modal-window" style="max-width: 620px;">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-id-badge" style="color:#0284c7;"></i> Personnel Account Dossier</h2>
+        <button class="close-modal-btn" id="closeViewModal">&times;</button>
+      </div>
+
+      <div style="padding: 20px;">
+        <div class="modal-blue-banner" style="margin: 0 0 16px 0;">
+          <div class="banner-left">
+            <h2 id="viewStaffName">Alexander Virtuz</h2>
+            <p id="viewStaffEmpUser">Username: @superadmin • Employee No.: #EMP-001</p>
+            <div style="margin-top:6px;">
+              <span id="viewStatusPill" class="profile-status-pill">Active</span>
+              <span id="viewRolePill" class="role-badge badge-superadmin">Super Admin</span>
+            </div>
+          </div>
+          <div class="banner-stat-boxes">
+            <div class="mini-box"><span>CREATED</span><strong>2024-01-01</strong></div>
+            <div class="mini-box"><span>STATUS</span><strong id="viewStatusMini">Active</strong></div>
+          </div>
+        </div>
+
+        <div class="item-dossier-grid">
+          <div class="overview-card">
+            <h4><i class="fa-solid fa-shield-halved"></i> Security &amp; Activity</h4>
+            <div class="detail-row"><span>Username:</span> <strong id="viewUsername">superadmin</strong></div>
+            <div class="detail-row"><span>Official Email:</span> <strong id="viewEmail">alexander@bethlehem.com</strong></div>
+            <div class="detail-row"><span>Last Login:</span> <strong id="viewLastLogin">2026-10-15 08:30 AM</strong></div>
+            <div class="detail-row"><span>Account State:</span> <strong id="viewAccountState">Active Normal</strong></div>
+          </div>
+
+          <div class="overview-card">
+            <h4><i class="fa-solid fa-key"></i> Credentials Management</h4>
+            <p style="font-size:11.5px; color:#475569; line-height:1.4; margin-bottom:10px;">
+              Passwords are encrypted and hidden for compliance. To allow this staff to reset credentials:
+            </p>
+            <button type="button" class="btn-clear-filter" id="btnSendResetFromView" style="width:100%; justify-content:center; color:#0284c7; border-color:#7dd3fc;">
+              <i class="fa-solid fa-paper-plane"></i> Send Password Reset Link to Email
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: flex-end; margin-top: 16px;">
+          <button class="btn-clear-filter" id="closeViewBottomBtn">Close Dossier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ADD / EDIT USER ACCOUNT ================= -->
+  <div class="modal-overlay" id="addEditUserModal">
+    <div class="modal-window" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2 id="modalUserTitle"><i class="fa-solid fa-user-plus"></i> Create Personnel Account</h2>
+        <button class="close-modal-btn" id="closeAddEditModal">&times;</button>
+      </div>
+
+      <form id="userForm" style="padding: 18px 24px;">
+        <input type="hidden" id="formMode" value="ADD" />
+        <input type="hidden" id="formUserId" />
+
+        <!-- Security Notice in Edit Mode -->
+        <div id="passwordSecurityBanner" class="alert-box alert-expired" style="display: none; background:#eff6ff; border-color:#bfdbfe; color:#1e40af; margin-bottom:14px;">
+          <i class="fa-solid fa-shield-halved" style="font-size: 16px;"></i>
+          <div>
+            <strong>PASSWORD ENCRYPTION ACTIVE</strong>
+            <p style="font-size:11px; margin-top:2px;">Existing passwords cannot be viewed directly. Use the button below to send a secure password reset link to the staff's email.</p>
+          </div>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label>Username *</label>
+            <input type="text" id="formUsername" required class="form-control" placeholder="e.g. jcruz" />
+            <span id="usernameError" style="display:none; color:#dc2626; font-size:10.5px; font-weight:700; margin-top:2px;">
+              ⚠️ This username is already taken!
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="formFullName" required class="form-control" placeholder="e.g. Dr. Juan Cruz, DVM" />
+          </div>
+
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Email Address *</label>
+            <input type="email" id="formEmail" required class="form-control" placeholder="e.g. jcruz@bethlehem.com" />
+          </div>
+
+          <!-- Role Dropdown: Super Admin, Clinic Admin, Veterinarian, Technician, Receptionist -->
+          <div class="form-group">
+            <label>System Role *</label>
+            <select id="formRole" class="form-control" required>
+              <option value="Super Admin">Super Admin</option>
+              <option value="Clinic Admin">Clinic Admin</option>
+              <option value="Veterinarian">Veterinarian</option>
+              <option value="Technician">Technician</option>
+              <option value="Receptionist">Receptionist</option>
+            </select>
+          </div>
+
+          <!-- Account Status: Active, Inactive, Locked -->
+          <div class="form-group">
+            <label>Account Status *</label>
+            <select id="formStatus" class="form-control" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive / Archived</option>
+              <option value="Locked">Locked (Security Hold)</option>
+            </select>
+          </div>
+
+          <!-- Password Fields (Only active during ADD Mode) -->
+          <div id="addPasswordFieldsContainer" style="grid-column: span 2; display: contents;">
+            <div class="form-group">
+              <label>Password *</label>
+              <input type="password" id="formPassword" class="form-control" placeholder="Min. 8 characters" />
+            </div>
+
+            <div class="form-group">
+              <label>Confirm Password *</label>
+              <input type="password" id="formConfirmPassword" class="form-control" placeholder="Re-enter password" />
+            </div>
+            <span id="passwordMatchError" style="display:none; grid-column: span 2; color:#dc2626; font-size:11px; font-weight:700;">
+              ⚠️ Passwords do not match!
+            </span>
+          </div>
+
+          <!-- Reset Password Option (Only visible during EDIT Mode) -->
+          <div id="editResetPasswordContainer" style="grid-column: span 2; display: none;">
+            <button type="button" class="btn-clear-filter" id="btnSendResetLinkEdit" style="width:100%; justify-content:center; color:#0284c7; border-color:#7dd3fc; padding:10px;">
+              <i class="fa-solid fa-paper-plane"></i> Send Password Reset Link to Staff Email
+            </button>
+          </div>
+
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn-clear-filter" id="cancelAddEditBtn">Cancel</button>
+          <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>
